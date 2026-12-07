@@ -1,0 +1,112 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+.ykpop-hint { font-family:"Noto Sans TC","Source Han Sans TC","思源黑體",sans-serif; font-size:14px; color:#7a5a12; background:#fdf0d8; border:1px dashed #d9a72b; border-radius:8px; padding:10px 14px; display:flex; gap:12px; align-items:center; justify-content:space-between; }
+.ykpop-hint button { font:inherit; color:#fff; background:#e0a000; border:0; border-radius:999px; padding:6px 16px; cursor:pointer; }
+.ykpop { position:fixed; inset:0; z-index:2147483000; display:none; align-items:center; justify-content:center; padding:24px; background:rgba(20,14,4,.6); opacity:0; transition:opacity .35s ease; font-family:"Noto Sans TC","Source Han Sans TC","思源黑體","PingFang TC","Microsoft JhengHei",sans-serif; }
+.ykpop, .ykpop * { box-sizing:border-box; }
+.ykpop.is-open { display:flex; }
+.ykpop.is-in { opacity:1; }
+.ykpop-card { position:relative; width:100%; max-width:1040px; max-height:calc(100vh - 48px); overflow:auto; display:grid; grid-template-columns:1fr 1fr; background:#fdf0d8; border-radius:6px; box-shadow:0 30px 80px rgba(0,0,0,.35); transform:translateY(18px) scale(.97); transition:transform .45s cubic-bezier(.2,.8,.2,1); }
+.ykpop.is-in .ykpop-card { transform:none; }
+.ykpop-text { padding:clamp(32px,5vw,64px) clamp(24px,4.5vw,56px); display:flex; flex-direction:column; justify-content:center; color:#1a1408; }
+.ykpop-eyebrow { margin:0 0 18px; font-size:clamp(15px,1.9vw,22px); font-weight:500; letter-spacing:.04em; line-height:1.4; }
+.ykpop-eyebrow span { display:inline-block; width:1px; height:1em; background:currentColor; margin:0 .5em; vertical-align:-.12em; }
+.ykpop-title { margin:0 0 26px !important; font-family:"Noto Sans TC","Source Han Sans TC","思源黑體",sans-serif !important; font-size:clamp(30px,4.6vw,56px) !important; white-space:nowrap; font-weight:900 !important; line-height:1.15 !important; letter-spacing:.04em !important; color:#111 !important; text-transform:none !important; }
+.ykpop-desc { margin:0 0 6px; font-size:clamp(15px,1.6vw,19px); line-height:2; letter-spacing:.06em; }
+.ykpop-ship { margin:4px 0 32px; font-size:clamp(15px,1.6vw,19px); font-weight:700; letter-spacing:.06em; }
+.ykpop-ship span { display:inline-block; width:1px; height:1em; background:currentColor; margin:0 .5em; vertical-align:-.12em; }
+.ykpop-cta { align-self:flex-start; display:inline-flex; align-items:center; justify-content:center; gap:28px; min-width:min(100%,340px); padding:22px 40px; border-radius:999px; background:#e0a000; color:#fff !important; text-decoration:none !important; font-size:clamp(16px,1.6vw,19px); font-weight:500; letter-spacing:.08em; transition:background .25s ease, transform .25s ease; }
+.ykpop-cta:hover { background:#c98f00; transform:translateY(-2px); }
+.ykpop-cta svg { transition:transform .25s ease; }
+.ykpop-cta:hover svg { transform:translateX(4px); }
+.ykpop-media { padding:clamp(20px,3vw,36px); display:flex; }
+.ykpop-media img { display:block; width:100%; height:100%; min-height:420px; object-fit:cover; border:2px solid #111; }
+.ykpop-close { position:absolute; top:clamp(28px,3.6vw,44px); right:clamp(28px,3.6vw,44px); width:44px; height:44px; border:0; background:transparent; cursor:pointer; padding:0; display:grid; place-items:center; color:#111; z-index:2; }
+.ykpop-close:hover { opacity:.6; }
+@media (max-width:767px) {
+  .ykpop { padding:14px; align-items:flex-end; }
+  .ykpop-card { grid-template-columns:1fr; max-height:calc(100vh - 28px); }
+  .ykpop-media { order:-1; padding:14px 14px 0; }
+  .ykpop-media img { min-height:0; height:clamp(200px,36vh,320px); object-position:center 60%; }
+  .ykpop-close { top:22px; right:22px; background:rgba(255,255,255,.85); border-radius:50%; }
+  .ykpop-text { padding:24px 22px 28px; }
+  .ykpop-title { margin-bottom:16px !important; }
+  .ykpop-desc { line-height:1.85; }
+  .ykpop-ship { margin-bottom:22px; }
+  .ykpop-cta { align-self:stretch; padding:18px 28px; }
+}
+@media (prefers-reduced-motion:reduce) { .ykpop, .ykpop-card { transition:none; } }
+</style>
+
+<div class="ykpop-hint" id="ykpopHint" hidden>
+  <span>首頁彈出視窗：前台於 2027/01/15 前顯示（每次造訪顯示一次）</span>
+  <button type="button" id="ykpopPreview">預覽彈窗</button>
+</div>
+
+<div class="ykpop" id="ykpop" role="dialog" aria-modal="true" aria-labelledby="ykpopTitle">
+  <div class="ykpop-card">
+    <div class="ykpop-text">
+      <p class="ykpop-eyebrow">LIMITED PRE-ORDER<span></span>新品預購</p>
+      <h2 class="ykpop-title" id="ykpopTitle">玉米筍鬚高湯粉</h2>
+      <p class="ykpop-desc">嚴選玉米筍鬚與台灣新社香菇，<br>自然鮮甜的好滋味，輕鬆沖煮，<br>為日常餐桌增添一份暖心好湯。</p>
+      <p class="ykpop-ship">預購商品<span></span>1/15 起依序出貨</p>
+      <a class="ykpop-cta" href="/product/corn-silk-soup-recipe">立即預購<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="ykpop-media">
+      <img src="__IMG__" alt="雙笙妹妹 玉米筍鬚高湯粉 盒裝與沖泡湯品" width="720" height="958">
+    </div>
+    <button type="button" class="ykpop-close" id="ykpopClose" aria-label="關閉"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var END = Date.UTC(2027, 0, 14, 16, 0, 0);
+  var DELAY = 1200;
+  var KEY = 'ykpop-soup-2027';
+  var pop = document.getElementById('ykpop');
+  if (!pop || pop.__ready) return;
+  pop.__ready = true;
+  document.body.appendChild(pop);
+
+  var q = location.search;
+  var force = q.indexOf('ykpop=1') + 1;
+  var inEditor = (q.indexOf('preview=true') + 1) || (location.hostname.indexOf('mawebcenters') + 1);
+  var lastFocus = null;
+
+  function open() {
+    lastFocus = document.activeElement;
+    pop.classList.add('is-open');
+    document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(function () { requestAnimationFrame(function () { pop.classList.add('is-in'); }); });
+    setTimeout(function () { document.getElementById('ykpopClose').focus(); }, 50);
+  }
+  function close() {
+    pop.classList.remove('is-in');
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    setTimeout(function () { pop.classList.remove('is-open'); }, 350);
+    if (lastFocus) { if (lastFocus.focus) lastFocus.focus(); }
+  }
+
+  document.getElementById('ykpopClose').addEventListener('click', close);
+  pop.addEventListener('click', function (e) { if (e.target === pop) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (pop.classList.contains('is-open')) close(); } });
+  pop.querySelector('.ykpop-cta').addEventListener('click', function () { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} });
+
+  if (inEditor) { if (!force) {
+    var hint = document.getElementById('ykpopHint');
+    hint.hidden = false;
+    document.getElementById('ykpopPreview').addEventListener('click', open);
+    return;
+  } }
+  document.getElementById('ykpopHint').remove();
+  if (!force) {
+    if (!Math.max(0, END - Date.now())) return;
+    var seen = null;
+    try { seen = sessionStorage.getItem(KEY); } catch (e) {}
+    if (seen) return;
+  }
+  setTimeout(open, DELAY);
+})();
+</script>
