@@ -39,7 +39,18 @@
     });
   }
 
-  function boot() { initLightbox(); initFilter(); }
+  /* 頁內跳轉：DUDA 會攔截 # 連結，改由這裡捲動 */
+  function initJump() {
+    if (window.paJump) return; window.paJump = true;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('.pa a[href^="#"]'); if (!a) return;
+      var to = document.getElementById(a.getAttribute('href').slice(1)); if (!to) return;
+      e.preventDefault(); e.stopPropagation();
+      to.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }, true);
+  }
+
+  function boot() { initLightbox(); initFilter(); initJump(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   window.addEventListener('load', boot);
 })();
