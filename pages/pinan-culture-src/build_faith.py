@@ -164,7 +164,7 @@ def body():
 <section class="pa-sec pa-sec--dark">
   <div class="pa-wrap">
     <div class="pa-dome">
-      {pic('zaojing', '佛祖殿藻井', ratio='1.42/1')}
+      {pic('', '佛祖殿藻井', ratio='1232/906', url='https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-faith-2/assets/pinan/faith/zaojing-straight.jpg')}
       <div class="pa-text">
         <div class="pa-kicker">佛殿之上，太極八卦</div>
         <h2 class="pa-h2">佛祖殿藻井</h2>
