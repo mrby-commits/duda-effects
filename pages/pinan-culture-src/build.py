@@ -29,7 +29,7 @@ PHOTOS = {
     '觀音殿': site(2), '觀音殿-1': pic('guanyin-shrine'), '觀音殿-2': pic('guanyin-inside'),
     '佛祖殿': site(3), '佛祖殿-1': pic('buddha-mural'), '佛祖殿-2': pic('buddha-lamps'),
     # 03 傳統工藝
-    '石雕': pic('stone-dragon'), '石獅': site(5), '龍柱': pic('dragon-column'), '木雕': site(7), '剪黏': None,
+    '石雕': pic('stone-dragon'), '石獅': site(5), '龍柱': pic('dragon-column'), '木雕': site(7), '剪黏': 'https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-culture-2/assets/pinan/culture/mosaic-dragon.jpg',
     '燕尾脊': pic('eaves'), '琉璃瓦': site(6), '屋頂裝飾': pic('roof-dragons'),
     # 04 宗教藝術
     '門神彩繪': site(10), '藻井藝術': site(9), '正殿彩繪': site(1), '觀音殿彩繪': pic('guanyin-ceiling'), '佛祖殿彩繪': site(3),
@@ -69,7 +69,7 @@ ALTS = {
     'art10': '臺南平安宮紅底門神彩繪',
     'art11': '臺南平安宮祈願亭的佛字鼓',
     'art12': '臺南平安宮成排的祈願燈座',
-    'art13': '臺南平安宮剪黏神獸與花卉裝飾',
+    'art13': '臺南平安宮彩繪木雕吊筒與神獸裝飾',
 }
 
 
