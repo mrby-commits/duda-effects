@@ -18,8 +18,9 @@ CSS = w.CSS + '''
 .pf-five__name b { display:block; font-size:clamp(60px, 6.4vw, 116px); line-height:1.15; font-weight:900; color:var(--gold-hi); }
 .pf-five__name span { display:block; font-size:clamp(16px, 1.2vw, 20px); font-weight:700; letter-spacing:.14em; color:#fff; }
 .pf-five__text { padding:20px clamp(10px, 1.2vw, 22px) 26px; }
-.pf-five h3 { margin:0 0 4px; font-size:clamp(20px, 1.6vw, 26px); font-weight:900; letter-spacing:.08em; color:#fff; line-height:1.5; }
+.pa .pf-five h3 { margin:0 0 4px !important; font-size:clamp(20px, 1.6vw, 26px) !important; font-weight:900 !important; letter-spacing:.08em; color:#fff !important; line-height:1.5 !important; }
 .pf-five__day { font-size:16px; font-weight:700; color:var(--gold-hi); letter-spacing:.04em; margin-bottom:10px !important; }
+.pf-five__day span { white-space:nowrap; }
 .pf-five__text p { font-size:16px; color:var(--on-dark); }
 .pf-line { grid-template-columns:repeat(4, minmax(0, 1fr)); }
 .pw-hero .pf-pics { grid-template-columns:minmax(0, 1fr); max-width:760px; justify-self:end; width:100%; }
@@ -32,6 +33,7 @@ CSS = w.CSS + '''
   .pf-five__name { flex:0 0 clamp(112px, 28vw, 180px); border-bottom:0; border-right:1px solid var(--gold); text-align:center; display:flex; flex-direction:column; justify-content:center; }
   .pf-five__text { padding:20px 20px 22px; }
 }
+@media (max-width: 480px) { .pf-five__name { flex-basis:88px; } .pf-five__text { padding:18px 14px 20px; } }
 @media (max-width: 820px) { .pw-hero .pf-pics { justify-self:start; } }
 '''
 
@@ -49,7 +51,7 @@ def pic(name, alt, cap=None, **k):
 
 
 def king(sur, rank, name, day, text):
-    return f'<li><div class="pf-five__name"><b>{sur}</b><span>{rank}</span></div><div class="pf-five__text"><h3>{name}</h3><p class="pf-five__day">聖誕　農曆{day}</p><p>{text}</p></div></li>'
+    return f'<li><div class="pf-five__name"><b>{sur}</b><span>{rank}</span></div><div class="pf-five__text"><h3>{name}</h3><p class="pf-five__day">聖誕　<span>農曆{day}</span></p><p>{text}</p></div></li>'
 
 
 def body():

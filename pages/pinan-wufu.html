@@ -176,8 +176,9 @@ section.flex-element:has(.pa) .flex-element.widget-wrapper, section.flex-element
 .pf-five__name b { display:block; font-size:clamp(60px, 6.4vw, 116px); line-height:1.15; font-weight:900; color:var(--gold-hi); }
 .pf-five__name span { display:block; font-size:clamp(16px, 1.2vw, 20px); font-weight:700; letter-spacing:.14em; color:#fff; }
 .pf-five__text { padding:20px clamp(10px, 1.2vw, 22px) 26px; }
-.pf-five h3 { margin:0 0 4px; font-size:clamp(20px, 1.6vw, 26px); font-weight:900; letter-spacing:.08em; color:#fff; line-height:1.5; }
+.pa .pf-five h3 { margin:0 0 4px !important; font-size:clamp(20px, 1.6vw, 26px) !important; font-weight:900 !important; letter-spacing:.08em; color:#fff !important; line-height:1.5 !important; }
 .pf-five__day { font-size:16px; font-weight:700; color:var(--gold-hi); letter-spacing:.04em; margin-bottom:10px !important; }
+.pf-five__day span { white-space:nowrap; }
 .pf-five__text p { font-size:16px; color:var(--on-dark); }
 .pf-line { grid-template-columns:repeat(4, minmax(0, 1fr)); }
 .pw-hero .pf-pics { grid-template-columns:minmax(0, 1fr); max-width:760px; justify-self:end; width:100%; }
@@ -190,6 +191,7 @@ section.flex-element:has(.pa) .flex-element.widget-wrapper, section.flex-element
   .pf-five__name { flex:0 0 clamp(112px, 28vw, 180px); border-bottom:0; border-right:1px solid var(--gold); text-align:center; display:flex; flex-direction:column; justify-content:center; }
   .pf-five__text { padding:20px 20px 22px; }
 }
+@media (max-width: 480px) { .pf-five__name { flex-basis:88px; } .pf-five__text { padding:18px 14px 20px; } }
 @media (max-width: 820px) { .pw-hero .pf-pics { justify-self:start; } }
 </style>
 
@@ -225,7 +227,7 @@ section.flex-element:has(.pa) .flex-element.widget-wrapper, section.flex-element
   <div class="pa-wrap">
     <h2 class="pa-h2">五位王爺</h2>
     <p class="pa-lead">五府千歲各有姓氏，依序尊稱大王到五王。相傳五位是隋末唐初的結義兄弟，隨唐高祖開國有功，後來奉玉旨代天巡狩。</p>
-    <ol class="pf-five"><li><div class="pf-five__name"><b>李</b><span>大王</span></div><div class="pf-five__text"><h3>李大亮</h3><p class="pf-five__day">聖誕　農曆四月廿六</p><p>相傳為唐初名將，《舊唐書》與《新唐書》都有他的傳記。民間相傳擅長擇日。</p></div></li><li><div class="pf-five__name"><b>池</b><span>二王</span></div><div class="pf-five__text"><h3>池夢彪</h3><p class="pf-five__day">聖誕　農曆六月十八</p><p>民間相傳喜好水路，庇佑出海討生活的人。</p></div></li><li><div class="pf-five__name"><b>吳</b><span>三王</span></div><div class="pf-five__text"><h3>吳孝寬</h3><p class="pf-five__day">聖誕　農曆九月十五</p><p>民間相傳精通地理，能看風水、觀星象。</p></div></li><li><div class="pf-five__name"><b>朱</b><span>四王</span></div><div class="pf-five__text"><h3>朱叔裕</h3><p class="pf-five__day">聖誕　農曆八月十五</p><p>民間相傳留守代天府，以籤詩為信眾指點迷津。</p></div></li><li><div class="pf-five__name"><b>范</b><span>五王</span></div><div class="pf-five__text"><h3>范承業</h3><p class="pf-five__day">聖誕　農曆四月廿七</p><p>民間相傳精通醫理，信眾常為病痛前來祈求。</p></div></li></ol>
+    <ol class="pf-five"><li><div class="pf-five__name"><b>李</b><span>大王</span></div><div class="pf-five__text"><h3>李大亮</h3><p class="pf-five__day">聖誕　<span>農曆四月廿六</span></p><p>相傳為唐初名將，《舊唐書》與《新唐書》都有他的傳記。民間相傳擅長擇日。</p></div></li><li><div class="pf-five__name"><b>池</b><span>二王</span></div><div class="pf-five__text"><h3>池夢彪</h3><p class="pf-five__day">聖誕　<span>農曆六月十八</span></p><p>民間相傳喜好水路，庇佑出海討生活的人。</p></div></li><li><div class="pf-five__name"><b>吳</b><span>三王</span></div><div class="pf-five__text"><h3>吳孝寬</h3><p class="pf-five__day">聖誕　<span>農曆九月十五</span></p><p>民間相傳精通地理，能看風水、觀星象。</p></div></li><li><div class="pf-five__name"><b>朱</b><span>四王</span></div><div class="pf-five__text"><h3>朱叔裕</h3><p class="pf-five__day">聖誕　<span>農曆八月十五</span></p><p>民間相傳留守代天府，以籤詩為信眾指點迷津。</p></div></li><li><div class="pf-five__name"><b>范</b><span>五王</span></div><div class="pf-five__text"><h3>范承業</h3><p class="pf-five__day">聖誕　<span>農曆四月廿七</span></p><p>民間相傳精通醫理，信眾常為病痛前來祈求。</p></div></li></ol>
     <p class="pw-note" style="margin-top:22px !important">名諱與事蹟依民間流傳整理，各地說法略有不同。聖誕日期依南鯤鯓代天府所列，平安宮的祭祀安排請以宮內公告為準。</p>
   </div>
 </section>
