@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<script>
+  // 本機預覽：preview.html?p=intro|halls|crafts|paintings|features
+  var p = new URLSearchParams(location.search).get('p') || 'halls';
+  fetch('../pinan-culture-' + p + '.html').then(function (r) { return r.text(); }).then(function (html) {
+    document.open();
+    document.write('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + p + '</title><style>body{margin:0}</style></head><body>' + html + '</body></html>');
+    document.close();
+  });
+</script>
