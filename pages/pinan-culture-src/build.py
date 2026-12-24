@@ -32,7 +32,7 @@ PHOTOS = {
     '祈願亭': site(11), '三十六官將彩繪': None, '祈願燈座': site(12),
 }
 
-URLS = {'home': '/art', 'halls': '/art-halls', 'crafts': '/art-crafts', 'paintings': '/art-paintings', 'features': '/art-features'}
+URLS = {'home': '/art', 'halls': '/art/halls', 'crafts': '/art/crafts', 'paintings': '/art/paintings', 'features': '/art/features'}
 TOPICS = [
     ('halls', '02', '殿宇建築', site(4)),
     ('crafts', '03', '傳統工藝', site(6)),
