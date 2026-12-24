@@ -121,6 +121,9 @@
   .qf-site__img--plain { display:grid; place-items:center; background:radial-gradient(circle at 50% 40%, #fbf3e0, var(--paper-dk)); }
   .qf-site__img--plain span { writing-mode:vertical-rl; font-size:34px; font-weight:900; letter-spacing:.3em; color:var(--red); opacity:.85; }
   .qf-site__body { padding:20px 22px 24px; flex:1; }
+  .qf-site--wide { grid-column:1 / -1; flex-direction:row; }
+  .qf-site--wide .qf-site__img { flex:0 0 32%; aspect-ratio:auto; min-height:190px; }
+  .qf-site--wide .qf-site__body { align-self:center; padding:26px 32px; }
   .qf-site__name { font-size:21px; font-weight:900; letter-spacing:.15em; }
   .qf-site__alias { font-size:12.5px; color:var(--muted); letter-spacing:.1em; }
   .qf-site__body p { font-size:14.5px; margin-top:10px; color:#4a3b2e; line-height:1.8; }
@@ -236,6 +239,9 @@
   }
   @media (max-width: 560px) {
     .qf-sites, .qf-acts { grid-template-columns:1fr; }
+    .qf-site--wide { flex-direction:column; }
+    .qf-site--wide .qf-site__img { flex:none; aspect-ratio:4/3; min-height:0; }
+    .qf-site--wide .qf-site__body { align-self:stretch; padding:20px 22px 24px; }
     .qf-mtns { grid-template-columns:1fr; }
     .qf-lb button { display:none; }
   }
@@ -453,8 +459,16 @@
           <article class="qf-site">
             <div class="qf-site__img"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@qiufa-a2/assets/pinan/qiufa/dizang-hall.jpg" alt="九華山地藏寶殿殿門與門楣繡幔" data-cap="九華山・地藏寶殿" loading="lazy"></div>
             <div class="qf-site__body">
-              <div class="qf-site__name">地藏寶殿・法雷寺</div><div class="qf-site__alias">104 年起多次走訪</div>
-              <p>平安宮於地藏寶殿參拜，蒙老和尚加持；自一〇四年起多次走訪地藏寶殿、法雷寺與化城寺，虔心參訪、求法取經。</p>
+              <div class="qf-site__name">地藏寶殿</div><div class="qf-site__alias">104 年起多次走訪</div>
+              <p>平安宮於地藏寶殿參拜，蒙老和尚加持；自一〇四年起多次走訪，虔心參訪、求法取經。</p>
+              <div class="qf-site__visit"><b>平安宮紀錄</b>｜104 年起</div>
+            </div>
+          </article>
+          <article class="qf-site qf-site--wide">
+            <div class="qf-site__img qf-site__img--plain"><span>法雷</span></div>
+            <div class="qf-site__body">
+              <div class="qf-site__name">法雷寺</div><div class="qf-site__alias">104 年起多次走訪</div>
+              <p>自一〇四年起，平安宮多次走訪法雷寺，虔心參訪、求法取經。</p>
               <div class="qf-site__visit"><b>平安宮紀錄</b>｜104 年起</div>
             </div>
           </article>
