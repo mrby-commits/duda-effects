@@ -13,6 +13,8 @@ section.flex-element:has(.pa) .flex-element.group { width:100% !important; max-w
 section.flex-element:has(.pa) .flex-element.group:not(:has(.pa)) { display:none !important; }
 section.flex-element:has(.pa) .flex-element.group:has(.pa) { flex:1 1 100% !important; }
 section.flex-element:has(.pa) .flex-element.widget-wrapper, section.flex-element:has(.pa) [data-element-type="custom_extension"], section.flex-element:has(.pa) .dmCustomHtml, section.flex-element:has(.pa) [id*="widget_"] { width:100% !important; max-width:none !important; margin:0 !important; padding:0 !important; }
+/* 空白頁範本自帶的第二個空白區段：只有在它不含本頁內容時才隱藏 */
+[id="63d24979f4a54e38542a8aba"]:not(:has(.pa)) { display:none !important; }
 
 .pa *, .pa *::before, .pa *::after { box-sizing:border-box; }
 .pa img { max-width:100%; display:block; }
