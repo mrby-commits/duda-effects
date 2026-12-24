@@ -40,8 +40,8 @@ CSS = w.CSS + '''
 .ab-motto { text-align:center; }
 .pa .ab-motto .pa-h2 { text-align:center !important; justify-content:center; }
 .pa-sec--alt .pa-lead { color:var(--ink); }
-.ab-motto blockquote { margin:clamp(20px, 2.4vw, 36px) 0 0; padding:0; border:0; font-size:clamp(23px, 3.3vw, 54px); font-weight:900; line-height:1.75; letter-spacing:.08em; color:var(--gold-hi); }
-.ab-motto blockquote span { display:block; }
+.ab-words { margin:clamp(20px, 2.4vw, 36px) 0 0; padding:0; border:0; font-size:clamp(23px, 3.3vw, 54px); font-weight:900; line-height:1.75; letter-spacing:.08em; color:var(--gold-hi); }
+.ab-words span { display:block; }
 .ab-four { list-style:none; margin:clamp(32px, 4vw, 60px) 0 0; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); border-top:1px solid var(--gold); border-bottom:1px solid var(--gold); }
 .ab-four li { padding:clamp(20px, 2.2vw, 36px) 10px; border-left:1px solid rgba(201,162,74,.4); }
 .ab-four li:first-child { border-left:0; }
@@ -74,7 +74,7 @@ CSS = w.CSS + '''
   .ab-four li:nth-child(n+3) { border-top:1px solid rgba(201,162,74,.4); }
   .ab-go { gap:10px; }
   .ab-go .pa-next__label { font-size:16px; letter-spacing:0; }
-  .ab-motto blockquote { font-size:clamp(18px, 5.6vw, 34px); letter-spacing:.02em; }
+  .ab-words { font-size:clamp(18px, 5.6vw, 34px); letter-spacing:.02em; }
 }
 '''
 
@@ -157,7 +157,7 @@ def body():
 <section class="pa-sec pa-sec--dark" id="ab-motto">
   <div class="pa-wrap ab-motto">
     <h2 class="pa-h2">平安宮宮訓</h2>
-    <blockquote><span>向外學習，向內求道；</span><span>觀其行，觀其心，入於大道。</span><span>宣揚忠孝節義。</span></blockquote>
+    <div class="ab-words"><span>向外學習，向內求道；</span><span>觀其行，觀其心，入於大道。</span><span>宣揚忠孝節義。</span></div>
     <ul class="ab-four">
       <li><b>向外學習</b><span>取法世間典範</span></li>
       <li><b>向內求道</b><span>涵養本心</span></li>
