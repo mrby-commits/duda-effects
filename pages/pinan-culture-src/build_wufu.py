@@ -58,7 +58,7 @@ def body():
     return f'''<header class="pw-hero">
   <div class="pa-wrap pw-hero__grid">
     <div>
-      <div class="pa-crumb"><a href="/信仰文化">信仰文化</a><span>五府千歲信仰</span></div>
+      <div class="pa-crumb"><a href="/belief">信仰文化</a><span>五府千歲信仰</span></div>
       <div class="pa-hero__title" data-rb="SplitText" data-tag="h1" data-delay="120" data-duration="900" data-distance="50" data-font-size="clamp(36px, 4.6vw, 80px)" data-color="#fff" data-font-weight="900" style="font-size:clamp(36px, 4.6vw, 80px)">五府千歲</div>
       <p class="pa-hero__sub">李・池・吳・朱・范</p>
       <p class="pa-hero__lead">五府千歲是臺灣最廣為人知的王爺信仰之一。平安宮的香火與南鯤鯓代天府相連，二樓天公壇正中央，至今供奉著五府千歲。</p>
@@ -123,7 +123,7 @@ def body():
       <a class="pa-next__card" href="{w.QS}"><img src="{w.BASE}qs-portrait.jpg" alt="開基溫府千歲" loading="lazy" style="object-position:center 58%"><span class="pa-next__label"><small>平安宮開基主神</small>開基溫府千歲</span></a>
       <a class="pa-next__card" href="{w.ALL}"><img src="{g.BASE}tiangong.jpg" alt="平安宮天公壇" loading="lazy"><span class="pa-next__label"><small>天公壇與正殿</small>平安宮眾神信仰</span></a>
     </div>
-    <a class="pa-back" href="/信仰文化">回到信仰文化</a>
+    <a class="pa-back" href="/belief">回到信仰文化</a>
   </div>
 </section>'''
 

@@ -118,12 +118,12 @@ ICON = {
     'art': '<path d="M8 40h32M12 40V20M36 40V20M6 20h36L24 8zM20 40V28a4 4 0 0 1 8 0v12"/>',
     'path': '<path d="M24 12c-5-4-11-4-18-3v28c7-1 13-1 18 3 5-4 11-4 18-3V9c-7-1-13-1-18 3zM24 12v28M12 17l6 1M12 24l6 1M30 18l6-1M30 25l6-1"/>',
 }
-QUICK = (('/關於平安宮', 'temple', '認識平安宮沿革', '認識歷史・傳承初心'), ('/信仰文化', 'lotus', '信仰文化', '探索信仰・感受傳統'),
-         ('/empty5627736a', 'path', '十六年求法', '十六年歷程・信仰見證'), ('/art', 'art', '平安宮文化', '殿宇建築・傳統工藝'))
-GODS = (('/新一頁-3', asset('pinan-wen-1', 'wen/qs-portrait.jpg'), '開基溫府千歲', 'center'),
-        ('/開基溫府夫人', asset('pinan-wen-1', 'wen/fr-portrait.jpg'), '開基溫府夫人', 'center'),
-        ('/五府千歲信仰', asset('pinan-gods-1', 'gods/altar.jpg'), '五府千歲信仰', 'center'),
-        ('/平安宮眾神信仰', asset('pinan-gods-1', 'gods/zhendian.jpg'), '平安宮眾神信仰', 'center'),
+QUICK = (('/about', 'temple', '認識平安宮沿革', '認識歷史・傳承初心'), ('/belief', 'lotus', '信仰文化', '探索信仰・感受傳統'),
+         ('/jiuhua-pilgrimage', 'path', '十六年求法', '十六年歷程・信仰見證'), ('/art', 'art', '平安宮文化', '殿宇建築・傳統工藝'))
+GODS = (('/wenfu-qiansui', asset('pinan-wen-1', 'wen/qs-portrait.jpg'), '開基溫府千歲', 'center'),
+        ('/wenfu-furen', asset('pinan-wen-1', 'wen/fr-portrait.jpg'), '開基溫府夫人', 'center'),
+        ('/wufu-qiansui', asset('pinan-gods-1', 'gods/altar.jpg'), '五府千歲信仰', 'center'),
+        ('/deities', asset('pinan-gods-1', 'gods/zhendian.jpg'), '平安宮眾神信仰', 'center'),
         ('/faith', asset('pinan-faith-1', 'faith/xifang.jpg'), '佛道信仰文化', '38% center'),
         ('/guanyin', asset('pinan-guanyin-1', 'guanyin/main.jpg'), '觀音殿', '49% center'))
 
@@ -174,12 +174,12 @@ def part2():
       <div><dt>升格為宮</dt><dd>民國35年</dd></div>
       <div><dt>現址入火</dt><dd>民國92年</dd></div>
     </dl>
-    <a class="ph-btn" href="/關於平安宮">認識平安宮</a>
+    <a class="ph-btn" href="/about">認識平安宮</a>
   </div>
 </div>
 <div class="ph-faith pa-sec--dark">
   <div class="pa-wrap">
-    <div class="ph-head"><h2 class="pa-h2">平安宮的信仰</h2><a class="ph-btn ph-btn--gold" href="/信仰文化">信仰文化總覽</a></div>
+    <div class="ph-head"><h2 class="pa-h2">平安宮的信仰</h2><a class="ph-btn ph-btn--gold" href="/belief">信仰文化總覽</a></div>
     <div class="ph-gods">{gods}</div>
   </div>
 </div>

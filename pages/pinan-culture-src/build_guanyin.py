@@ -98,7 +98,7 @@ def body():
     return f'''<header class="gy-hero">
   <div class="pa-wrap gy-hero__grid">
     <div>
-      <div class="pa-crumb"><a href="/信仰文化">信仰文化</a><span>觀音殿</span></div>
+      <div class="pa-crumb"><a href="/belief">信仰文化</a><span>觀音殿</span></div>
       <div class="pa-hero__title" data-rb="SplitText" data-tag="h1" data-delay="120" data-duration="900" data-distance="50" data-font-size="clamp(48px, 6.4vw, 108px)" data-color="#fff" data-font-weight="900" style="font-size:clamp(48px, 6.4vw, 108px)">觀音殿</div>
       <p class="pa-hero__sub">尋聲救苦・有感皆通</p>
       <p class="pa-hero__lead">觀音殿位在平安宮正殿後方，中央供奉觀音佛祖，左殿供奉地藏王菩薩，右殿供奉準提觀音、普賢菩薩與文殊菩薩，是信眾禮佛祈福的殿堂。</p>
@@ -280,7 +280,7 @@ def body():
       <a class="pa-next__card" href="{w.ALL}"><img src="{b.site(1)}" alt="平安宮正殿" loading="lazy"><span class="pa-next__label"><small>天公壇與正殿</small>平安宮眾神信仰</span></a>
       <a class="pa-next__card" href="/art/halls"><img src="{b.pic('front-view')}" alt="平安宮外觀" loading="lazy"><span class="pa-next__label"><small>平安宮文化</small>殿宇建築</span></a>
     </div>
-    <a class="pa-back" href="/信仰文化">回到信仰文化</a>
+    <a class="pa-back" href="/belief">回到信仰文化</a>
   </div>
 </section>'''
 

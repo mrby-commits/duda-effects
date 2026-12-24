@@ -57,8 +57,29 @@ def photo(key, label=None, hint='', cap='', pos='', eager=False):
     return f'<img src="{src}" alt="平安宮{label}" data-cap="{cap or label}"{lazy}{style}>'
 
 
+ALTS = {
+    'art01': '臺南平安宮正殿與彩繪牆面',
+    'art02': '臺南平安宮觀音殿金色神龕',
+    'art03': '臺南平安宮佛祖殿供奉的佛菩薩與滴水觀音壁畫',
+    'art04': '臺南平安宮三川殿入口與石雕龍柱',
+    'art05': '臺南平安宮廟前的石雕石獅',
+    'art06': '臺南平安宮屋頂的金黃色琉璃瓦裝飾',
+    'art08': '臺南平安宮殿宇的猛虎彩繪',
+    'art09': '臺南平安宮佛祖殿太極八卦藻井',
+    'art10': '臺南平安宮紅底門神彩繪',
+    'art11': '臺南平安宮祈願亭的佛字鼓',
+    'art12': '臺南平安宮成排的祈願燈座',
+    'art13': '臺南平安宮剪黏神獸與花卉裝飾',
+}
+
+
+def alt_of(url):
+    """依檔名（art01…）取裝飾圖的替代文字。"""
+    return ALTS.get(url.rsplit('/', 1)[-1].split('.')[0].split('-')[0], '')
+
+
 def hero(num, title, sub, lead, strips):
-    imgs = ''.join(f'<div class="pa-strip"><img src="{s}" alt=""{f""" style="object-position:{p}" """ if p else ""}></div>' for s, p in strips)
+    imgs = ''.join(f'<div class="pa-strip"><img src="{s}" alt="{alt_of(s)}"{f""" style="object-position:{p}" """ if p else ""}></div>' for s, p in strips)
     return f'''<header class="pa-hero">
   <div class="pa-hero__text">
     <div class="pa-crumb"><a href="{URLS['home']}">平安宮文化</a><span>{num}</span></div>
@@ -74,7 +95,7 @@ def next_nav(here):
     cur = ' aria-current="page"'
     cards = ''.join(
         f'<a class="pa-next__card{" is-here" if k == here else ""}" href="{URLS[k]}"{cur if k == here else ""}>'
-        f'<img src="{img}" alt="" loading="lazy"><span class="pa-next__label"><small>{"目前頁面" if k == here else n}</small>{t}</span></a>'
+        f'<img src="{img}" alt="{alt_of(img)}" loading="lazy"><span class="pa-next__label"><small>{"目前頁面" if k == here else n}</small>{t}</span></a>'
         for k, n, t, img in TOPICS)
     return f'''<section class="pa-sec pa-sec--dark">
   <div class="pa-wrap">

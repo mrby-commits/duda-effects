@@ -9,7 +9,7 @@ import build as b
 
 LOCAL = '--local' in sys.argv
 BASE = '/assets/pinan/wen/' if LOCAL else 'https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-wen-1/assets/pinan/wen/'
-QS, FR, ALL = '/新一頁-3', '/開基溫府夫人', '/平安宮眾神信仰'
+QS, FR, ALL = '/wenfu-qiansui', '/wenfu-furen', '/deities'
 
 CSS = '''
 .pw-hero { background:linear-gradient(115deg, #24100c 0%, #4a1812 58%, #6e1d17 100%); color:#fff; padding:clamp(40px, 5vw, 80px) 0; overflow:hidden; }
@@ -89,7 +89,7 @@ def hero(title, sub, lead, a, c):
     return f'''<header class="pw-hero">
   <div class="pa-wrap pw-hero__grid">
     <div>
-      <div class="pa-crumb"><a href="/信仰文化">信仰文化</a><span>{title}</span></div>
+      <div class="pa-crumb"><a href="/belief">信仰文化</a><span>{title}</span></div>
       <div class="pa-hero__title" data-rb="SplitText" data-tag="h1" data-delay="120" data-duration="900" data-distance="50" data-font-size="clamp(38px, 5vw, 86px)" data-color="#fff" data-font-weight="900">{title}</div>
       <p class="pa-hero__sub">{sub}</p>
       <p class="pa-hero__lead">{lead}</p>
@@ -125,7 +125,7 @@ def more(url, img, title, small):
       <a class="pa-next__card" href="{url}"><img src="{BASE}{img}.jpg" alt="{title}" loading="lazy" style="object-position:center 58%"><span class="pa-next__label"><small>{small}</small>{title}</span></a>
       <a class="pa-next__card" href="{ALL}"><img src="{b.site(1)}" alt="平安宮正殿" loading="lazy"><span class="pa-next__label"><small>天公壇與正殿</small>平安宮眾神信仰</span></a>
     </div>
-    <a class="pa-back" href="/信仰文化">回到信仰文化</a>
+    <a class="pa-back" href="/belief">回到信仰文化</a>
   </div>
 </section>'''
 

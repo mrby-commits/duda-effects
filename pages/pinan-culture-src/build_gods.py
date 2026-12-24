@@ -63,8 +63,20 @@ def pic(name, alt, cap=None, **k):
     return w.pic(name, alt, cap, url=k.pop('url', BASE + name + '.jpg'), **k)
 
 
+SEAT_ALT = {
+    'mazu': '天公壇天上聖母',
+    'beidou': '天公壇北斗星君',
+    'altar': '天公壇玉皇上帝、三官大帝與五府千歲神龕',
+    'nandou': '天公壇南斗星君',
+    'guan': '天公壇關聖帝君',
+    'fude': '正殿福德正神',
+    'zhendian': '正殿溫府千歲與溫府夫人',
+    'zhusheng': '正殿註生娘娘',
+}
+
+
 def seat(to, img, name, main=False, pos='center'):
-    return f'<a class="pg-seat{" is-main" if main else ""}" href="#{to}"><img src="{BASE}{img}.jpg" alt="" loading="lazy" style="object-position:{pos}"><span>{name}</span></a>'
+    return f'<a class="pg-seat{" is-main" if main else ""}" href="#{to}"><img src="{BASE}{img}.jpg" alt="{SEAT_ALT[img]}" loading="lazy" style="object-position:{pos}"><span>{name}</span></a>'
 
 
 def god(gid, img, name, date, *ps, cap=None):
@@ -77,7 +89,7 @@ def body():
     return f'''<header class="pw-hero">
   <div class="pa-wrap pw-hero__grid">
     <div>
-      <div class="pa-crumb"><a href="/信仰文化">信仰文化</a><span>平安宮眾神信仰</span></div>
+      <div class="pa-crumb"><a href="/belief">信仰文化</a><span>平安宮眾神信仰</span></div>
       <div class="pa-hero__title" data-rb="SplitText" data-tag="h1" data-delay="120" data-duration="900" data-distance="50" data-font-size="clamp(36px, 4.6vw, 80px)" data-color="#fff" data-font-weight="900" style="font-size:clamp(36px, 4.6vw, 80px)">眾神信仰</div>
       <p class="pa-hero__sub">一樓正殿・二樓天公壇</p>
       <p class="pa-hero__lead">一樓正殿奉祀溫府千歲與溫府夫人，二樓天公壇供奉玉皇上帝。從千歲、星君到媽祖與關聖帝君，一次認識平安宮的神尊。</p>
@@ -193,7 +205,7 @@ def body():
       <a class="pa-next__card" href="{w.QS}"><img src="{w.BASE}qs-portrait.jpg" alt="開基溫府千歲" loading="lazy" style="object-position:center 58%"><span class="pa-next__label"><small>平安宮開基主神</small>開基溫府千歲</span></a>
       <a class="pa-next__card" href="{w.FR}"><img src="{w.BASE}fr-portrait.jpg" alt="開基溫府夫人" loading="lazy" style="object-position:center 58%"><span class="pa-next__label"><small>與千歲同尊</small>開基溫府夫人</span></a>
     </div>
-    <a class="pa-back" href="/信仰文化">回到信仰文化</a>
+    <a class="pa-back" href="/belief">回到信仰文化</a>
   </div>
 </section>'''
 
