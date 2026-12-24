@@ -1,6 +1,6 @@
 """產生「信仰文化 › 佛道信仰文化」單頁（pages/pinan-faith.html），沿用平安宮文化的樣式與燈箱。
 
-內容來源：宮方書面資料「書面/1」九頁（佛祖殿）；道教段落只寫現場匾額與既有頁面已有的內容。
+內容來源：宮方書面資料「書面/1」九頁（佛祖殿）；道教段落取自既有的「平安宮眾神信仰」頁與現場匾額。
 執行：python -X utf8 pages/pinan-culture-src/build_faith.py          正式（jsDelivr 圖片）
       python -X utf8 pages/pinan-culture-src/build_faith.py --local  本機預覽，輸出 pages/pinan-faith-local.html
 """
@@ -225,7 +225,7 @@ def body():
     <h2 class="pa-h2">同一座宮廟裡的道教信仰</h2>
     <p class="pa-lead">禮佛之外，平安宮也奉祀道教神明與王爺。</p>
     <div class="pa-dao">
-      {pic('tiangong', '天公壇', '天公壇｜玉皇上帝，左右為南斗星君與北斗星君', tag='figure', extra='<figcaption><b>天公壇</b>供奉玉皇上帝，兩旁為南斗星君與北斗星君。</figcaption>')}
+      {pic('tiangong', '天公壇', '天公壇｜正中供奉玉皇上帝、三官大帝及五府千歲', tag='figure', extra='<figcaption><b>天公壇</b>正中供奉玉皇上帝、三官大帝及五府千歲；兩側為北斗星君、南斗星君、湄洲天上聖母與關聖帝君。</figcaption>')}
       <div class="pa-dao__side">
         {pic('', '正殿', '正殿｜主祀溫府千歲、溫府夫人', site=1, pos='20% center', tag='figure', extra='<figcaption><b>正殿</b>主祀溫府千歲、溫府夫人。</figcaption>')}
         {pic('taisui', '太歲燈', '太歲燈', tag='figure', extra='<figcaption><b>太歲燈</b>上方壁畫繪有三十六官將。</figcaption>')}
