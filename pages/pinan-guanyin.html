@@ -1,0 +1,490 @@
+<script src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@v0.4.0/dist/effects.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap">
+
+<style>
+/* 平安宮文化 02–05 與 01 導言共用樣式。注意：DUDA 發佈時會轉義大於、小於、and 符號，這個檔案裡不可以出現這三個字元（build.py 會檢查） */
+.pa { --red:#9c2b22; --red-dk:#6e1d17; --gold:#c9a24a; --gold-lt:#e8cf8f; --ink:#2a1d14; --paper:#f6f1e7; --paper-dk:#ece2cf; --muted:#6b5a4a; --on-dark:#f7efe1; --on-dark-2:#eadfca; --gold-hi:#f4d77f;
+  font-family:"Noto Serif TC","Songti TC","PMingLiU",serif; color:var(--ink); background:var(--paper); line-height:1.9; letter-spacing:.04em; width:100%; overflow-x:clip; }
+/* 讓 DUDA 的區段與欄位撐滿全寬（只影響放這個元件的區段） */
+section.flex-element:has(.pa) { padding:0 !important; min-height:0 !important; }
+section.flex-element:has(.pa) .flex-element.grid:has(.pa) { display:block !important; padding:0 !important; margin:0 !important; width:100% !important; max-width:none !important; min-height:0 !important; }
+section.flex-element:has(.pa) .flex-element.group { width:100% !important; max-width:none !important; padding:0 !important; margin:0 !important; min-height:0 !important; }
+section.flex-element:has(.pa) .flex-element.group:not(:has(.pa)) { display:none !important; }
+section.flex-element:has(.pa) .flex-element.group:has(.pa) { flex:1 1 100% !important; }
+section.flex-element:has(.pa) .flex-element.widget-wrapper, section.flex-element:has(.pa) [data-element-type="custom_extension"], section.flex-element:has(.pa) .dmCustomHtml, section.flex-element:has(.pa) [id*="widget_"] { width:100% !important; max-width:none !important; margin:0 !important; padding:0 !important; }
+/* 空白頁範本自帶的第二個空白區段：只有在它不含本頁內容時才隱藏 */
+[id="63d24979f4a54e38542a8aba"]:not(:has(.pa)) { display:none !important; }
+
+.pa *, .pa *::before, .pa *::after { box-sizing:border-box; }
+.pa img { max-width:100%; display:block; }
+.pa h2, .pa h3, .pa p, .pa figure, .pa dl, .pa dd { margin:0; }
+.pa a { color:inherit; text-decoration:none; }
+.pa-wrap { width:100%; max-width:1680px; margin:0 auto; padding:0 clamp(20px, 5vw, 96px); }
+.pa-sec { padding:clamp(56px, 8vw, 112px) 0; }
+.pa-sec--alt { background:var(--paper-dk); }
+.pa-sec--dark { background:radial-gradient(ellipse at top, #2e110d, #120806 70%); color:var(--on-dark); }
+.pa-kicker { display:flex; align-items:center; gap:12px; font-size:14px; letter-spacing:.3em; color:var(--red); font-weight:600; margin-bottom:12px; }
+.pa-kicker::before { content:""; width:36px; height:2px; background:var(--gold); }
+.pa-sec--dark .pa-kicker { color:var(--gold-hi); }
+.pa-lead { font-size:clamp(16px, 1.6vw, 19px); color:var(--muted); max-width:46em; }
+.pa-sec--dark .pa-lead { color:var(--on-dark-2); }
+
+/* 照片待補的佔位框 */
+.pa-ph { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:16px; text-align:center; color:var(--red-dk); line-height:1.6;
+  background:repeating-linear-gradient(135deg, rgba(201,162,74,.10) 0 10px, transparent 10px 20px), #f3e9d6; box-shadow:inset 0 0 0 2px rgba(201,162,74,.75); }
+.pa-ph b { font-size:13px; font-weight:600; letter-spacing:.2em; padding:2px 12px; border:1px solid var(--gold); background:#fffaf0; }
+.pa-ph span { font-size:18px; font-weight:900; letter-spacing:.12em; }
+.pa-ph small { font-size:13px; color:var(--muted); letter-spacing:.08em; }
+
+/* 橫幅：左文字、右三到四條直式照片 */
+.pa-hero { position:relative; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.05fr); min-height:clamp(460px, 66vh, 700px); background:linear-gradient(115deg, #24100c 0%, #4a1812 58%, #6e1d17 100%); color:#fff; overflow:hidden; }
+.pa-hero__text { display:flex; flex-direction:column; justify-content:center; padding:clamp(48px, 6vw, 96px) clamp(24px, 4vw, 72px) clamp(48px, 6vw, 96px) max(clamp(20px, 5vw, 96px), calc((100vw - 1680px) / 2 + 96px)); }
+.pa-crumb { font-size:14px; letter-spacing:.2em; color:var(--on-dark-2); display:flex; flex-wrap:wrap; gap:10px; margin-bottom:26px; }
+.pa-crumb a { color:var(--gold-hi); border-bottom:1px solid rgba(244,215,127,.5); }
+.pa-hero__title { font-size:clamp(44px, 6.4vw, 104px); font-weight:900; line-height:1.15; letter-spacing:.12em; white-space:nowrap; text-shadow:0 6px 30px rgba(0,0,0,.4); }
+.pa-hero__sub { margin-top:18px !important; font-size:clamp(17px, 1.7vw, 23px); color:var(--gold-hi); letter-spacing:.16em; font-weight:600; }
+.pa-hero__lead { margin-top:18px !important; font-size:clamp(16px, 1.3vw, 18px); color:var(--on-dark); max-width:32em; }
+.pa-strips { display:flex; gap:10px; padding-right:10px; }
+.pa-strip { position:relative; flex:1 1 0; overflow:hidden; margin:-20px 0; }
+.pa-strip:nth-child(even) { transform:translateY(26px); }
+.pa-strip img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; animation:paDrift 22s ease-in-out infinite alternate; }
+.pa-strip:nth-child(even) img { animation-direction:alternate-reverse; }
+@keyframes paDrift { from { transform:scale(1.04); } to { transform:scale(1.14); } }
+
+/* 頁內跳轉與篩選按鈕 */
+.pa-chips { display:flex; flex-wrap:wrap; gap:10px; }
+.pa-chip { font:inherit; font-size:16px; letter-spacing:.12em; line-height:1.5; padding:9px 22px; border:1.5px solid var(--red); border-radius:999px; background:transparent; color:var(--red) !important; cursor:pointer; transition:background .25s ease, color .25s ease; }
+.pa-chip:hover, .pa-chip.is-on { background:var(--red); color:#fff !important; }
+.pa-chip:focus-visible, .pa a:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+
+/* 其他主題 */
+.pa-next { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:18px; margin-top:36px; }
+.pa-next__card { position:relative; display:block; overflow:hidden; aspect-ratio:4/3; background:#3a1510; }
+.pa-next__card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.2,.8,.2,1); }
+.pa-next__card:hover img { transform:scale(1.06); }
+.pa-next__card::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(18,8,6,.12) 20%, rgba(18,8,6,.88)); }
+.pa-next__label { position:absolute; z-index:1; left:20px; right:20px; bottom:16px; color:#fff; font-size:clamp(18px, 1.6vw, 24px); font-weight:900; letter-spacing:.12em; line-height:1.5; }
+.pa-next__label small { display:block; font-size:14px; font-weight:600; color:var(--gold-hi); letter-spacing:.2em; }
+.pa-next__card.is-here { box-shadow:0 0 0 3px var(--gold); }
+.pa-back { display:inline-block; margin-top:36px; padding:13px 34px; border-radius:999px; background:var(--gold); color:var(--ink) !important; font-weight:900; letter-spacing:.18em; transition:background .25s ease; }
+.pa-back:hover { background:var(--gold-hi); }
+
+/* 燈箱 */
+.pa-lb { position:fixed; inset:0; z-index:99999; background:rgba(15,8,6,.94); display:none; align-items:center; justify-content:center; flex-direction:column; padding:24px; cursor:zoom-out; }
+.pa-lb.is-open { display:flex; }
+.pa-lb img { max-width:min(1200px, 92vw); max-height:78vh; }
+.pa-lb p { color:#f7efe1; margin:16px 0 0; letter-spacing:.08em; font-family:"Noto Serif TC",serif; text-align:center; font-size:16px; max-width:40em; line-height:1.8; }
+.pa-lb button { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.4); width:48px; height:48px; border-radius:50%; font-size:22px; cursor:pointer; }
+.pa-lb .pa-lb__prev { left:16px; } .pa-lb .pa-lb__next { right:16px; }
+.pa img[data-cap] { cursor:zoom-in; }
+
+@media (max-width: 1100px) {
+  .pa-next { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .pa-hero { grid-template-columns:minmax(0, 1fr); min-height:0; }
+  .pa-hero__text { order:2; padding:36px clamp(20px, 5vw, 96px) 48px; }
+  .pa-strips { order:1; height:clamp(240px, 56vw, 420px); padding:0; gap:6px; }
+  .pa-strip { margin:0; }
+  .pa-strip:nth-child(even) { transform:none; }
+}
+@media (max-width: 560px) {
+  .pa-next { gap:10px; }
+  .pa-next__label { left:12px; right:12px; bottom:10px; font-size:17px; letter-spacing:.06em; }
+  .pa-next__label small { font-size:12px; }
+  .pa-chip { font-size:15px; padding:8px 16px; }
+  .pa-lb button { top:auto; bottom:20px; transform:none; }
+}
+@media (prefers-reduced-motion: reduce) { .pa-strip img { animation:none; } }
+
+/* 防止 DUDA 全站標題樣式覆蓋 */
+.pa h1, .pa h2, .pa h3, .pa p, .pa li, .pa dt, .pa dd, .pa a, .pa button { font-family:"Noto Serif TC","Songti TC","PMingLiU",serif !important; }
+.pa .pa-hero__title h1 { color:#fff !important; font-weight:900 !important; letter-spacing:.12em !important; line-height:1.15 !important; margin:0 !important; }
+.pa .pa-h2 { color:var(--ink) !important; font-size:clamp(28px, 3.4vw, 46px) !important; font-weight:900 !important; letter-spacing:.1em !important; line-height:1.4 !important; margin:0 0 18px !important; text-align:left !important; }
+.pa .pa-sec--dark .pa-h2 { color:#fff !important; }
+.pa .pa-h3 { color:var(--ink) !important; font-size:clamp(20px, 1.7vw, 25px) !important; font-weight:900 !important; letter-spacing:.1em !important; line-height:1.5 !important; margin:0 0 8px !important; text-align:left !important; }
+.pa .pa-sec--dark .pa-h3 { color:#fff !important; }
+
+.pw-hero { background:linear-gradient(115deg, #24100c 0%, #4a1812 58%, #6e1d17 100%); color:#fff; padding:clamp(40px, 5vw, 80px) 0; overflow:hidden; }
+.pw-hero__grid { display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr); gap:clamp(32px, 5vw, 96px); align-items:center; }
+.pw-hero .pa-hero__title { font-size:clamp(38px, 5vw, 86px); }
+.pw-pics { display:grid; grid-template-columns:minmax(0, 1.55fr) minmax(0, 1fr); gap:clamp(10px, 1.4vw, 22px); align-items:end; max-width:720px; }
+.pw-pics figure { border:clamp(5px, .6vw, 9px) solid #b98a35; outline:1px solid #6b4a17; box-shadow:0 26px 60px rgba(0,0,0,.5); background:#fff; overflow:hidden; }
+.pw-pics img { width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; }
+.pw-pics figure:nth-child(2) img { aspect-ratio:2/3; }
+
+.pw-facts { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); border-bottom:1px solid rgba(156,43,34,.25); }
+.pw-facts div { padding:clamp(22px, 2.6vw, 40px) clamp(12px, 1.6vw, 28px); border-left:1px solid rgba(156,43,34,.25); }
+.pw-facts div:first-child { border-left:0; padding-left:0; }
+.pw-facts dt { font-size:15px; color:var(--red); font-weight:600; letter-spacing:.16em; }
+.pw-facts dd { font-size:clamp(20px, 1.9vw, 30px); font-weight:900; line-height:1.5; letter-spacing:.06em; }
+
+.pw-duo { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:clamp(28px, 4vw, 72px); align-items:center; }
+.pw-duo--wide { grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr); }
+.pw-pic { position:relative; overflow:hidden; background:var(--paper-dk); }
+.pw-pic img { width:100%; height:100%; object-fit:cover; }
+.pw-note { font-size:14px; color:var(--muted); margin-top:10px !important; }
+.pa-sec--dark .pw-note { color:var(--on-dark-2); }
+.pw-text p { font-size:clamp(16px, 1.2vw, 18px); }
+.pw-text p + p { margin-top:.8em; }
+
+.pw-tale { list-style:none; margin:0; padding:0; }
+.pw-tale li { padding:18px 0; border-top:1px solid rgba(156,43,34,.28); }
+.pw-tale li:first-child { border-top:0; padding-top:0; }
+.pw-tale p { font-size:clamp(16px, 1.2vw, 18px); }
+
+.pw-line { list-style:none; margin:clamp(32px, 4vw, 56px) 0 0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); }
+.pw-line li { position:relative; padding:28px clamp(12px, 1.6vw, 30px) 0 0; border-top:2px solid var(--gold); }
+.pw-line li::before { content:""; position:absolute; top:-8px; left:0; width:14px; height:14px; border-radius:50%; background:var(--gold-hi); box-shadow:0 0 0 5px rgba(244,215,127,.2); }
+.pw-line b { display:block; color:var(--gold-hi); font-size:clamp(18px, 1.5vw, 24px); letter-spacing:.06em; line-height:1.4; }
+.pw-line small { display:block; color:var(--on-dark-2); font-size:14px; }
+.pw-line p { margin-top:10px; color:var(--on-dark); font-size:16px; }
+
+.pw-look { display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr); gap:clamp(20px, 3vw, 52px); margin-top:36px; align-items:start; }
+.pw-look .pw-pic { aspect-ratio:3/2; margin-bottom:18px; }
+.pw-look article:nth-child(2) .pw-pic { aspect-ratio:1/1; }
+.pw-look--even { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+.pw-look--even article:nth-child(2) .pw-pic { aspect-ratio:3/2; }
+.pw-look p { font-size:clamp(16px, 1.2vw, 18px); }
+
+.pw-wish { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:clamp(12px, 1.6vw, 26px); margin:32px 0 0; padding:0; list-style:none; }
+.pw-wish li { padding:26px 12px; text-align:center; border:1.5px solid var(--gold); background:#fffaf0; color:var(--red-dk); font-size:clamp(19px, 1.7vw, 26px); font-weight:900; letter-spacing:.12em; }
+
+.pw-day { font-size:clamp(34px, 4.4vw, 72px) !important; font-weight:900; color:var(--gold-hi); line-height:1.3; letter-spacing:.06em; margin-bottom:14px !important; }
+.pw-go { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; }
+.pw-go .pa-next__card { aspect-ratio:2.2/1; }
+
+@media (max-width: 1000px) {
+  .pw-line { grid-template-columns:minmax(0, 1fr); margin-left:8px; }
+  .pw-line li { border-top:0; border-left:2px solid var(--gold); padding:0 0 28px 28px; }
+  .pw-line li:last-child { padding-bottom:0; }
+  .pw-line li::before { top:6px; left:-8px; }
+}
+@media (max-width: 820px) {
+  .pw-hero__grid, .pw-duo, .pw-duo--wide, .pw-look, .pw-look--even { grid-template-columns:minmax(0, 1fr); }
+  .pw-facts, .pw-wish { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .pw-facts div:nth-child(odd) { border-left:0; padding-left:0; }
+  .pw-facts div:nth-child(n+3) { border-top:1px solid rgba(156,43,34,.25); }
+  .pw-look article:nth-child(2) .pw-pic { aspect-ratio:3/2; }
+}
+@media (max-width: 480px) { .pw-go { grid-template-columns:minmax(0, 1fr); } .pw-wish li { padding:18px 8px; } }
+
+.gy-hero { background:linear-gradient(115deg, #24100c 0%, #4a1812 58%, #6e1d17 100%); color:#fff; padding:clamp(36px, 4.4vw, 72px) 0; overflow:hidden; }
+.gy-hero__grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr); gap:clamp(28px, 4vw, 76px); align-items:center; }
+.gy-gate { display:grid; grid-template-columns:auto minmax(0, 1fr) auto; gap:clamp(8px, 1vw, 16px); align-items:stretch; }
+.gy-gate figure { border:clamp(4px, .5vw, 8px) solid #b98a35; box-shadow:0 26px 60px rgba(0,0,0,.5); overflow:hidden; }
+.gy-gate img { width:100%; height:100%; object-fit:cover; aspect-ratio:4/3; }
+.pa .gy-couplet { writing-mode:vertical-rl; display:flex; align-items:center; justify-content:center; padding:14px clamp(6px, .7vw, 12px); border:1px solid var(--gold); background:#1c0e0b; color:var(--gold-hi); font-size:clamp(17px, 1.75vw, 30px); font-weight:900; letter-spacing:.14em; line-height:1.3; white-space:nowrap; }
+.gy-couplet b { color:#fff; font-weight:900; }
+
+.pa-jump { padding:22px 0; background:var(--paper-dk); }
+.gy-line { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+
+.gy-halls { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap:clamp(20px, 2.6vw, 48px); align-items:start; margin-top:clamp(28px, 3vw, 48px); }
+.gy-halls .pw-pic { margin-bottom:20px; border:clamp(4px, .4vw, 7px) solid #b98a35; }
+.gy-halls article:nth-child(odd) { margin-top:clamp(0px, 5vw, 96px); }
+.gy-place { display:block; font-size:16px !important; font-weight:700; letter-spacing:.2em; color:var(--red); }
+.gy-halls p + p { margin-top:.7em; }
+.gy-wide { margin-top:28px; }
+
+.gy-luohan { list-style:none; margin:clamp(28px, 3vw, 48px) 0 0; padding:0; display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:clamp(12px, 1.4vw, 26px); }
+.gy-luohan img { width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; border:1px solid var(--gold); }
+.gy-luohan figcaption { padding-top:8px; text-align:center; font-size:clamp(16px, 1.2vw, 20px); font-weight:700; letter-spacing:.06em; color:var(--gold-hi); }
+
+.gy-craft { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:clamp(24px, 2.6vw, 48px) clamp(16px, 2vw, 36px); margin-top:clamp(28px, 3vw, 48px); }
+.gy-craft article { grid-column:span 2; }
+.gy-craft .pw-pic { aspect-ratio:3/2; margin-bottom:16px; }
+.gy-craft article:nth-child(-n+2) { grid-column:span 3; }
+
+.gy-kings { display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr); gap:clamp(28px, 4vw, 72px); align-items:center; }
+.gy-kings__row { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:clamp(6px, .9vw, 16px); }
+.gy-kings__row img { width:100%; height:auto; aspect-ratio:22/70; object-fit:cover; }
+.gy-doors { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:clamp(12px, 1.4vw, 24px); margin-top:28px; }
+.gy-doors .pw-pic { aspect-ratio:4/5; }
+.gy-doors figcaption { padding-top:12px; font-size:16px; color:var(--on-dark); line-height:1.7; }
+.gy-doors figcaption b { display:block; font-size:clamp(20px, 1.7vw, 26px); font-weight:900; letter-spacing:.14em; color:var(--gold-hi); }
+
+.gy-mural { position:relative; }
+.gy-mural img { width:100%; height:auto; aspect-ratio:1500/1000; object-fit:cover; }
+.gy-mural__text { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.6fr); gap:clamp(20px, 4vw, 72px); margin-top:clamp(24px, 3vw, 44px); }
+.gy-mural__text p { font-size:clamp(16px, 1.2vw, 18px); }
+.gy-mural__text p + p { margin-top:.8em; }
+
+.gy-pray { display:grid; grid-template-columns:minmax(0, 1.05fr) minmax(0, 1.2fr); gap:clamp(28px, 4vw, 72px); align-items:center; }
+.gy-pray__pics { display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr); gap:clamp(8px, 1vw, 18px); align-items:end; }
+.gy-pray__pics .pw-pic { aspect-ratio:2/3; }
+.gy-more { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+.gy-more .pa-next__card { aspect-ratio:1.7/1; }
+
+@media (max-width: 1000px) {
+  .gy-hero__grid, .gy-kings, .gy-pray { grid-template-columns:minmax(0, 1fr); }
+  .gy-line { grid-template-columns:minmax(0, 1fr); }
+  .gy-couplet { font-size:clamp(14px, 3.3vw, 28px) !important; }
+  .gy-halls { grid-template-columns:minmax(0, 1fr); gap:44px; }
+  .gy-halls article:nth-child(odd) { margin-top:0; }
+  .gy-halls article:nth-child(2) { order:-1; }
+  .gy-craft { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .gy-craft article, .gy-craft article:nth-child(-n+2) { grid-column:span 1; }
+}
+@media (max-width: 700px) {
+  .gy-luohan { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px 10px; }
+  .gy-luohan figcaption { letter-spacing:0; }
+  .gy-craft, .gy-mural__text, .gy-more { grid-template-columns:minmax(0, 1fr); }
+  .gy-gate { gap:6px; }
+  .pa .gy-couplet { padding:6px 4px; letter-spacing:.06em; }
+}
+</style>
+
+<div class="pa">
+<header class="gy-hero">
+  <div class="pa-wrap gy-hero__grid">
+    <div>
+      <div class="pa-crumb"><a href="/信仰文化">信仰文化</a><span>觀音殿</span></div>
+      <div class="pa-hero__title" data-rb="SplitText" data-tag="h1" data-delay="120" data-duration="900" data-distance="50" data-font-size="clamp(48px, 6.4vw, 108px)" data-color="#fff" data-font-weight="900" style="font-size:clamp(48px, 6.4vw, 108px)">觀音殿</div>
+      <p class="pa-hero__sub">尋聲救苦・有感皆通</p>
+      <p class="pa-hero__lead">觀音殿位在平安宮正殿後方，中央供奉觀音佛祖，左殿供奉地藏王菩薩，右殿供奉準提觀音、普賢菩薩與文殊菩薩，是信眾禮佛祈福的殿堂。</p>
+    </div>
+    <div class="gy-gate">
+      <p class="gy-couplet"><span><b>音</b>宣圓妙現身說法有感皆通</span></p>
+      <figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/front.jpg" alt="平安宮觀音殿正門" data-cap="觀音殿正門"></figure>
+      <p class="gy-couplet"><span><b>觀</b>徹宏微尋聲救苦無求不應</span></p>
+    </div>
+  </div>
+</header>
+
+<nav class="pa-jump" aria-label="本頁內容"><div class="pa-wrap pa-chips"><a class="pa-chip" href="#gy-origin">啟建緣起</a><a class="pa-chip" href="#gy-halls">三殿供奉</a><a class="pa-chip" href="#gy-putuo">普陀山法緣</a><a class="pa-chip" href="#gy-luohan">十八羅漢</a><a class="pa-chip" href="#gy-craft">建築工藝</a><a class="pa-chip" href="#gy-paint">彩繪門神</a><a class="pa-chip" href="#gy-mural">講經圖</a><a class="pa-chip" href="#gy-pray">祈願亭</a></div></nav>
+
+<section class="pa-sec" id="gy-origin">
+  <div class="pa-wrap pw-duo pw-duo--wide">
+    <div class="pw-pic pa-reveal" style="aspect-ratio:4/3"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/roof.jpg" alt="觀音殿外觀" data-cap="觀音殿｜重簷歇山頂與金黃色琉璃瓦" loading="lazy"></div>
+    <div class="pw-text">
+      <h2 class="pa-h2">啟建緣起</h2>
+      <p>平安宮是百年老廟，主祀溫府千歲與溫府夫人。為了讓信眾有更圓滿的禮佛與祈福空間，奉溫府千歲指示，由管理委員會與地方善信共同發心，在正殿後方籌建獨立的觀音殿。</p>
+      <p>平安宮走過近二十年的大陸求法歷程。這座殿堂，也承接了一路求法的願心：弘法利生，安頓信眾的身心。</p>
+    </div>
+  </div>
+</section>
+
+<section class="pa-sec pa-sec--dark">
+  <div class="pa-wrap">
+    <h2 class="pa-h2">從籌建到慶成</h2>
+    <ol class="pw-line gy-line">
+      <li><b>發心籌建</b><small>奉溫府千歲指示</small><p>管理委員會與地方善信籌資興建，於正殿後方闢建觀音殿。</p></li>
+      <li><b>入火安座</b><small>民國 113 年 12 月 22 日</small><p>舉行竣工入火安座儀式，迎請觀音佛祖及諸佛菩薩入殿供奉。</p></li>
+      <li><b>慶成謝土</b><small>民國 115 年農曆四月十七日至二十三日</small><p>歲次丙午，舉辦「觀音殿慶成謝土五朝祈安清醮大典」，邀請全臺友宮共襄盛舉。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="pa-sec" id="gy-halls">
+  <div class="pa-wrap">
+    <h2 class="pa-h2">三殿供奉</h2>
+    <p class="pa-lead">走進內殿，主龕以安金木雕層層鋪展，神桌前是金雕桌圍。地板中央鑲嵌圓形紅蓮花圖騰，引導信眾步步生蓮、清淨禮佛。</p>
+    <div class="gy-wide"><div class="pw-pic pa-reveal" style="aspect-ratio:2/1"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/inside.jpg" alt="觀音殿內殿" data-cap="觀音殿內殿｜安金木雕主龕與紅蓮花地板" loading="lazy" style="object-position:center 60%"></div></div>
+    <div class="gy-halls">
+      <article><div class="pw-pic pa-reveal" style="aspect-ratio:4/3"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/left.jpg" alt="觀音殿左殿地藏王菩薩" data-cap="左殿｜地藏王菩薩" loading="lazy" style="object-position:62% center"></div><p class="gy-place">左殿</p><h3 class="pa-h3">地藏王菩薩</h3><p>中央是鎮殿地藏王菩薩，與天界、人界金地藏王菩薩，共同呈現天、地、人三界的殊勝因緣。</p></article>
+      <article><div class="pw-pic pa-reveal" style="aspect-ratio:4/3"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/main.jpg" alt="觀音殿中央觀音佛祖" data-cap="中央｜觀音佛祖" loading="lazy"></div><p class="gy-place">中央</p><h3 class="pa-h3">觀音佛祖</h3><p>觀音佛祖端坐蓮臺，背後是滿牆蓮花彩繪。殿中同時供奉南、北普陀山觀世音菩薩。</p></article>
+      <article><div class="pw-pic pa-reveal" style="aspect-ratio:4/3"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/right.jpg" alt="觀音殿右殿普賢菩薩、準提觀音、文殊菩薩" data-cap="右殿｜由左至右：普賢菩薩、準提觀音、文殊菩薩" loading="lazy"></div><p class="gy-place">右殿</p><h3 class="pa-h3">準提・普賢・文殊</h3><p>三尊皆以原木雕刻。平安宮是臺南少數供奉這三尊佛教菩薩的王爺廟之一。</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="pa-sec pa-sec--alt">
+  <div class="pa-wrap pw-duo">
+    <div class="pw-pic pa-reveal" style="aspect-ratio:4/5"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/zhendian.jpg" alt="鎮殿地藏王菩薩" data-cap="左殿中央｜鎮殿地藏王菩薩（後）" loading="lazy" style="object-position:center 30%"></div>
+    <div>
+      <div class="pa-kicker">左殿</div>
+      <h2 class="pa-h2">九華山迎回的地藏王</h2>
+      <ol class="pw-tale">
+        <li><h3 class="pa-h3">鎮殿地藏王菩薩</h3><p>黑面法相，剛正威嚴。頭戴象徵圓滿智慧的五佛冠，右手執金色錫杖，左手捧摩尼寶珠，協助溫府千歲普渡眾生。</p></li>
+        <li><h3 class="pa-h3">五尊聖像，各有因緣</h3><p>溫府千歲曾數度前往九華山化城寺，虔心請法取經，先後迎請五尊地藏王菩薩回到平安宮，安奉於殿內左右兩側。</p></li>
+        <li><h3 class="pa-h3">天界金地藏王菩薩</h3><p>聖像以青銅鑄造。依溫府千歲降駕神諭，這一尊是九華山地藏王菩薩修行千年的大弟子，特來平安宮鎮殿結緣。</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="pa-sec">
+  <div class="pa-wrap pw-duo">
+    <div>
+      <div class="pa-kicker">右殿</div>
+      <h2 class="pa-h2">大智・大行・願力</h2>
+      <ol class="pw-tale">
+        <li><h3 class="pa-h3">準提觀音</h3><p>居中而坐，展開十八臂，象徵廣大願力。</p></li>
+        <li><h3 class="pa-h3">普賢菩薩</h3><p>乘六牙白象，象徵大行。</p></li>
+        <li><h3 class="pa-h3">文殊菩薩</h3><p>手持寶劍、騎青獅，象徵大智。</p></li>
+      </ol>
+      <p style="margin-top:14px">溫府千歲與溫府夫人率領委員，多次參拜大陸四大佛山，向當地高僧求法取經。返臺後因緣具足，奉旨雕刻三尊聖像供奉。</p>
+    </div>
+    <div class="pw-pic pa-reveal" style="aspect-ratio:5/3"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/right.jpg" alt="普賢菩薩、準提觀音、文殊菩薩原木雕像" data-cap="由左至右：普賢菩薩、準提觀音、文殊菩薩" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="pa-sec pa-sec--dark" id="gy-putuo">
+  <div class="pa-wrap pw-duo">
+    <div class="pw-pic pa-reveal" style="aspect-ratio:4/5"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/ruyi.jpg" alt="如意觀世音菩薩" data-cap="如意觀世音菩薩" loading="lazy"></div>
+    <div class="pw-text">
+      <h2 class="pa-h2">普陀山法雨寺的法緣</h2>
+      <p>民國 101 年起，平安宮與普陀山法雨寺結下法緣。</p>
+      <p>民國 103 年，奉溫府千歲指示，由金龍太子與南普陀、北普陀開光的觀世音菩薩，率領平安宮委員一行前往法雨寺大悲殿，恭請長老清淨老和尚主持<b>如意觀世音菩薩</b>開光儀式，並舉行皈依三寶儀式。</p>
+      <p>一行人也在大悲殿、九龍殿與天王殿過爐祈願，祈求平安宮三朝建醮圓滿順利。</p>
+    </div>
+  </div>
+</section>
+
+<section class="pa-sec pa-sec--alt">
+  <div class="pa-wrap pw-duo pw-duo--wide">
+    <div class="pw-pic pa-reveal" style="aspect-ratio:3/2"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/sansheng.jpg" alt="平安宮供奉的娑婆三聖" data-cap="娑婆三聖｜釋迦牟尼佛、觀世音菩薩、地藏王菩薩" loading="lazy"></div>
+    <div class="pw-text">
+      <h2 class="pa-h2">娑婆三聖</h2>
+      <p>釋迦牟尼佛、觀世音菩薩與地藏王菩薩，與娑婆世界眾生的因緣最為深厚，合稱娑婆三聖。</p>
+      <p>釋迦牟尼佛在世間成佛說法。佛陀涅槃後、彌勒佛降生前的「無佛時期」，由觀世音菩薩與地藏王菩薩承繼慈悲願力，引導眾生、救苦救難。</p>
+      <p>平安宮供奉的三尊聖像皆由白玉雕成，法相莊嚴，雕工細緻。</p>
+    </div>
+  </div>
+</section>
+
+<section class="pa-sec pa-sec--dark" id="gy-luohan">
+  <div class="pa-wrap">
+    <h2 class="pa-h2">十八羅漢</h2>
+    <p class="pa-lead">內殿兩側的玻璃櫃中，配祀護法十八羅漢，神態各異。每一尊的名號，都刻在底座上。</p>
+    <ol class="gy-luohan"><li><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/luohan-01.jpg" alt="目蓮尊者" data-cap="十八羅漢｜目蓮尊者" loading="lazy"><figcaption>目蓮尊者</figcaption></figure></li><li><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/luohan-02.jpg" alt="布袋尊者" data-cap="十八羅漢｜布袋尊者" loading="lazy"><figcaption>布袋尊者</figcaption></figure></li><li><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/luohan-03.jpg" alt="優婆尊者" data-cap="十八羅漢｜優婆尊者" loading="lazy"><figcaption>優婆尊者</figcaption></figure></li><li><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/luohan-04.jpg" alt="進香尊者" data-cap="十八羅漢｜進香尊者" loading="lazy"><figcaption>進香尊者</figcaption></figure></li><li><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/luohan-05.jpg" alt="志公尊者" data-cap="十八羅漢｜志公尊者" loading="lazy"><figcaption>志公尊者</figcaption></figure></li><li><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/luohan-06.jpg" alt="進花尊者" data-cap="十八羅漢｜進花尊者" loading="lazy"><figcaption>進花尊者</figcaption></figure></li><li><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/luohan-07.jpg" alt="哆囉尊者" data-cap="十八羅漢｜哆囉尊者" loading="lazy"><figcaption>哆囉尊者</figcaption></figure></li><li><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/luohan-08.jpg" alt="金獅尊者" data-cap="十八羅漢｜金獅尊者" loading="lazy"><figcaption>金獅尊者</figcaption></figure></li><li><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/luohan-09.jpg" alt="降龍尊者" data-cap="十八羅漢｜降龍尊者" loading="lazy"><figcaption>降龍尊者</figcaption></figure></li><li><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/luohan-10.jpg" alt="開心尊者" data-cap="十八羅漢｜開心尊者" loading="lazy"><figcaption>開心尊者</figcaption></figure></li><li><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/luohan-11.jpg" alt="飛鉢尊者" data-cap="十八羅漢｜飛鉢尊者" loading="lazy"><figcaption>飛鉢尊者</figcaption></figure></li><li><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/luohan-12.jpg" alt="長眉尊者" data-cap="十八羅漢｜長眉尊者" loading="lazy"><figcaption>長眉尊者</figcaption></figure></li><li><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/luohan-13.jpg" alt="看經尊者" data-cap="十八羅漢｜看經尊者" loading="lazy"><figcaption>看經尊者</figcaption></figure></li><li><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/luohan-14.jpg" alt="梁武帝君" data-cap="十八羅漢｜梁武帝君" loading="lazy"><figcaption>梁武帝君</figcaption></figure></li><li><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/luohan-15.jpg" alt="進菓尊者" data-cap="十八羅漢｜進菓尊者" loading="lazy"><figcaption>進菓尊者</figcaption></figure></li><li><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/luohan-16.jpg" alt="不求尊者" data-cap="十八羅漢｜不求尊者" loading="lazy"><figcaption>不求尊者</figcaption></figure></li><li><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/luohan-17.jpg" alt="力風尊者" data-cap="十八羅漢｜力風尊者" loading="lazy"><figcaption>力風尊者</figcaption></figure></li><li><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/luohan-18.jpg" alt="伏虎尊者" data-cap="十八羅漢｜伏虎尊者" loading="lazy"><figcaption>伏虎尊者</figcaption></figure></li></ol>
+  </div>
+</section>
+
+<section class="pa-sec" id="gy-craft">
+  <div class="pa-wrap">
+    <h2 class="pa-h2">建築與工藝</h2>
+    <p class="pa-lead">觀音殿融合傳統建築工藝與現代設計。金黃色琉璃瓦搭配重簷歇山式屋頂與燕尾脊，在周圍的現代建築中格外醒目。</p>
+    <div class="gy-craft">
+      <article><div class="pw-pic pa-reveal"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/ceiling.jpg" alt="觀音殿橢圓形長藻井" data-cap="觀音殿橢圓形長藻井" loading="lazy"></div><h3 class="pa-h3">橢圓形長藻井</h3><p>前廊頂棚是少見的橢圓形藻井，以金色孔雀與百鳥朝鳳為核心，層層內縮，如一座金色宮殿。</p></article>
+      <article><div class="pw-pic pa-reveal"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/hang.jpg" alt="觀音殿垂花吊筒" data-cap="觀音殿垂花吊筒" loading="lazy" style="object-position:center 30%"></div><h3 class="pa-h3">垂花吊筒</h3><p>簷下橫樑雕著垂花吊筒，配上飛天、樂伎與神仙木雕，再加花鳥彩繪，把承重的結構化為立體藝術。</p></article>
+      <article><div class="pw-pic pa-reveal"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/ridge.jpg" alt="觀音殿雙龍火珠" data-cap="觀音殿雙龍火珠" loading="lazy"></div><h3 class="pa-h3">雙龍火珠</h3><p>正脊以剪黏工藝點綴雙龍與火珠，在天際線上展開。</p></article>
+      <article><div class="pw-pic pa-reveal"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/beasts.jpg" alt="觀音殿仙人走獸" data-cap="觀音殿仙人走獸" loading="lazy"></div><h3 class="pa-h3">仙人走獸</h3><p>垂脊上依序排列小巧的仙人走獸，屋頂側邊的山牆則飾有太極與祥雲懸魚。</p></article>
+      <article><div class="pw-pic pa-reveal"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/column.jpg" alt="觀音殿青斗石蟠龍柱" data-cap="觀音殿青斗石蟠龍柱" loading="lazy" style="object-position:center 32%"></div><h3 class="pa-h3">青斗石蟠龍柱</h3><p>大門兩側的龍柱採鏤空雕法，龍身盤旋，搭配鳳凰牡丹，寓意「龍鳳呈祥」。</p></article>
+      <article><div class="pw-pic pa-reveal"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/rail.jpg" alt="觀音殿御路石欄杆" data-cap="觀音殿御路石欄杆" loading="lazy" style="object-position:center 42%"></div><h3 class="pa-h3">御路石欄杆</h3><p>階梯兩側刻有啣珠祥龍與紅火珠，搭配萬字紋，寓意避邪與福壽綿長。</p></article>
+      <article><div class="pw-pic pa-reveal"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/dome.jpg" alt="觀音殿內殿藻井" data-cap="觀音殿內殿藻井" loading="lazy"></div><h3 class="pa-h3">內殿藻井</h3><p>抬頭看，圓形藻井層層向上收攏，中央懸掛宮燈，四周繪有飄帶與祥雲。</p></article>
+      <article><div class="pw-pic pa-reveal"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/front.jpg" alt="觀音殿石雕門面" data-cap="觀音殿石雕門面" loading="lazy" style="object-position:center 30%"></div><h3 class="pa-h3">石雕門面</h3><p>正門以青斗石壁雕鋪陳，上方懸掛燈籠與「觀音殿」匾額。</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="pa-sec pa-sec--dark" id="gy-paint">
+  <div class="pa-wrap gy-kings">
+    <div class="gy-kings__row pa-reveal"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/king-1.jpg" alt="觀音殿四大天王門神彩繪之一" data-cap="四大天王門神彩繪" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/king-2.jpg" alt="觀音殿四大天王門神彩繪之二" data-cap="四大天王門神彩繪" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/king-3.jpg" alt="觀音殿四大天王門神彩繪之三" data-cap="四大天王門神彩繪" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/king-4.jpg" alt="觀音殿四大天王門神彩繪之四" data-cap="四大天王門神彩繪" loading="lazy"></div>
+    <div class="pw-text">
+      <h2 class="pa-h2">四大天王門神</h2>
+      <p>正門彩繪四大天王，各持法器，象徵「風調雨順」。樑棟上方有金色天王托木與飛騰的金龍彩繪，並高懸金色宮燈，照亮殿堂。</p>
+      <p>殿內兩側的側門彼此相對，門額題著「放下」與「捨得」，提醒信眾破除執著，步入清淨。</p>
+      <div class="gy-doors">
+        <figure><div class="pw-pic pa-reveal"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/door-fang.jpg" alt="題有放下的側門" data-cap="側門｜放下" loading="lazy" style="object-position:center 22%"></div><figcaption><b>放下</b>四大輕安・六時吉祥</figcaption></figure>
+        <figure><div class="pw-pic pa-reveal"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/door-she.jpg" alt="題有捨得的側門" data-cap="側門｜捨得" loading="lazy" style="object-position:center 22%"></div><figcaption><b>捨得</b>大千世界・不二法門</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pa-sec" id="gy-mural">
+  <div class="pa-wrap gy-mural">
+    <img class="pa-reveal" src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/mural.jpg" alt="觀世音菩薩於紫竹林講經圖石雕" data-cap="觀世音菩薩於紫竹林〈講經圖〉" loading="lazy">
+    <div class="gy-mural__text">
+      <h2 class="pa-h2">紫竹林〈講經圖〉</h2>
+      <div>
+        <p>石雕刻畫觀世音菩薩在紫竹林中修行、為眾生講經說法，神韻生動細膩，與普陀山普濟禪寺的「大士海會」石雕相似。</p>
+        <p>前方的雙魚噴泉，象徵修行者能如魚游水，自由無畏地穿梭於娑婆世界，不受生死輪迴束縛。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pa-sec pa-sec--alt" id="gy-pray">
+  <div class="pa-wrap gy-pray">
+    <div class="gy-pray__pics"><div class="pw-pic pa-reveal"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/pavilion.jpg" alt="觀音殿祈願亭" data-cap="祈願亭" loading="lazy"></div><div class="pw-pic pa-reveal"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/bell.jpg" alt="祈願亭銅鐘" data-cap="祈願亭｜銅鐘" loading="lazy" style="object-position:30% center"></div></div>
+    <div>
+      <h2 class="pa-h2">祈願亭</h2>
+      <p>由竹山「寶騰神轎」大師親手設計，融合日本和風與臺灣神轎風格。亭身由信徒集資製作，經溫府千歲開光加持。</p>
+      <p style="margin:.8em 0 26px">正面是醒目的金色「佛」字與祈願對聯，側邊懸掛古樸銅鐘。</p>
+      <ol class="pw-tale">
+        <li><h3 class="pa-h3">寫下祈願卡</h3><p>把心中的願望寫在卡片上。</p></li>
+        <li><h3 class="pa-h3">掛在亭後</h3><p>將祈願卡懸掛於祈願亭背面。</p></li>
+        <li><h3 class="pa-h3">敲響銅鐘</h3><p>藉由鐘聲，將心願誠摯傳達給神佛。</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="pa-sec pa-sec--dark">
+  <div class="pa-wrap">
+    <h2 class="pa-h2">繼續認識平安宮</h2>
+    <div class="pw-go gy-more">
+      <a class="pa-next__card" href="/faith"><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art03-1920w.jpg" alt="平安宮佛祖殿" loading="lazy"><span class="pa-next__label"><small>佛祖殿與道教信仰</small>佛道信仰文化</span></a>
+      <a class="pa-next__card" href="/平安宮眾神信仰"><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art01-1920w.jpg" alt="平安宮正殿" loading="lazy"><span class="pa-next__label"><small>天公壇與正殿</small>平安宮眾神信仰</span></a>
+      <a class="pa-next__card" href="/art/halls"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-culture-1/assets/pinan/culture/front-view.jpg" alt="平安宮外觀" loading="lazy"><span class="pa-next__label"><small>平安宮文化</small>殿宇建築</span></a>
+    </div>
+    <a class="pa-back" href="/信仰文化">回到信仰文化</a>
+  </div>
+</section>
+
+<div data-rb="FadeIn" data-target=".pa-reveal" data-distance="30" data-threshold="0.08"></div>
+<div class="pa-lb" id="pa-lb"><button type="button" class="pa-lb__prev" aria-label="上一張">‹</button><img alt=""><p></p><button type="button" class="pa-lb__next" aria-label="下一張">›</button></div>
+</div>
+
+<script>
+(function () {
+  /* 燈箱：點選帶 data-cap 的照片放大 */
+  function initLightbox() {
+    var lb = document.getElementById('pa-lb'); if (!lb || lb.dataset.ready) return; lb.dataset.ready = '1';
+    document.body.appendChild(lb);
+    var imgs = [], idx = 0, big = lb.querySelector('img'), cap = lb.querySelector('p');
+    function collect() {
+      imgs = [];
+      document.querySelectorAll('.pa img[data-cap]').forEach(function (im) { if (im.offsetParent) imgs.push({ src: im.src, cap: im.getAttribute('data-cap'), el: im }); });
+    }
+    function show(i) { idx = (i + imgs.length) % imgs.length; big.src = imgs[idx].src; cap.textContent = imgs[idx].cap; }
+    function close() { lb.classList.remove('is-open'); }
+    document.addEventListener('click', function (e) {
+      var im = e.target.closest && e.target.closest('.pa img[data-cap]');
+      if (!im) return;
+      collect();
+      show(Math.max(0, imgs.findIndex(function (x) { return x.el === im; })));
+      lb.classList.add('is-open');
+    });
+    lb.addEventListener('click', function (e) { if (e.target.tagName !== 'BUTTON') close(); });
+    lb.querySelector('.pa-lb__prev').addEventListener('click', function () { show(idx - 1); });
+    lb.querySelector('.pa-lb__next').addEventListener('click', function () { show(idx + 1); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key === 'ArrowRight') show(idx + 1);
+    });
+  }
+
+  /* 作品集分類篩選 */
+  function initFilter() {
+    var bar = document.getElementById('pa-filter'); if (!bar || bar.dataset.ready) return; bar.dataset.ready = '1';
+    bar.addEventListener('click', function (e) {
+      var btn = e.target.closest('button'); if (!btn) return;
+      var kind = btn.getAttribute('data-kind');
+      bar.querySelectorAll('button').forEach(function (b) { b.classList.toggle('is-on', b === btn); b.setAttribute('aria-pressed', b === btn); });
+      document.querySelectorAll('.pa-tile').forEach(function (t) { t.hidden = kind !== 'all' && t.getAttribute('data-kind') !== kind; });
+    });
+  }
+
+  /* 頁內跳轉：DUDA 會攔截 # 連結，改由這裡捲動 */
+  function initJump() {
+    if (window.paJump) return; window.paJump = true;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('.pa a[href^="#"]'); if (!a) return;
+      var to = document.getElementById(a.getAttribute('href').slice(1)); if (!to) return;
+      e.preventDefault(); e.stopPropagation();
+      to.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }, true);
+  }
+
+  function boot() { initLightbox(); initFilter(); initJump(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  window.addEventListener('load', boot);
+})();
+</script>
