@@ -1,0 +1,313 @@
+<script src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@v0.4.0/dist/effects.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap">
+
+<style>
+/* 平安宮文化 02–05 與 01 導言共用樣式。注意：DUDA 發佈時會轉義大於、小於、and 符號，這個檔案裡不可以出現這三個字元（build.py 會檢查） */
+.pa { --red:#9c2b22; --red-dk:#6e1d17; --gold:#c9a24a; --gold-lt:#e8cf8f; --ink:#2a1d14; --paper:#f6f1e7; --paper-dk:#ece2cf; --muted:#6b5a4a; --on-dark:#f7efe1; --on-dark-2:#eadfca; --gold-hi:#f4d77f;
+  font-family:"Noto Serif TC","Songti TC","PMingLiU",serif; color:var(--ink); background:var(--paper); line-height:1.9; letter-spacing:.04em; width:100%; overflow-x:clip; }
+/* 讓 DUDA 的區段與欄位撐滿全寬（只影響放這個元件的區段） */
+section.flex-element:has(.pa) { padding:0 !important; min-height:0 !important; }
+section.flex-element:has(.pa) .flex-element.grid:has(.pa) { display:block !important; padding:0 !important; margin:0 !important; width:100% !important; max-width:none !important; min-height:0 !important; }
+section.flex-element:has(.pa) .flex-element.group { width:100% !important; max-width:none !important; padding:0 !important; margin:0 !important; min-height:0 !important; }
+section.flex-element:has(.pa) .flex-element.group:not(:has(.pa)) { display:none !important; }
+section.flex-element:has(.pa) .flex-element.group:has(.pa) { flex:1 1 100% !important; }
+section.flex-element:has(.pa) .flex-element.widget-wrapper, section.flex-element:has(.pa) [data-element-type="custom_extension"], section.flex-element:has(.pa) .dmCustomHtml, section.flex-element:has(.pa) [id*="widget_"] { width:100% !important; max-width:none !important; margin:0 !important; padding:0 !important; }
+/* 空白頁範本自帶的第二個空白區段：只有在它不含本頁內容時才隱藏 */
+[id="63d24979f4a54e38542a8aba"]:not(:has(.pa)) { display:none !important; }
+
+.pa *, .pa *::before, .pa *::after { box-sizing:border-box; }
+.pa img { max-width:100%; display:block; }
+.pa h2, .pa h3, .pa p, .pa figure, .pa dl, .pa dd { margin:0; }
+.pa a { color:inherit; text-decoration:none; }
+.pa-wrap { width:100%; max-width:1680px; margin:0 auto; padding:0 clamp(20px, 5vw, 96px); }
+.pa-sec { padding:clamp(56px, 8vw, 112px) 0; }
+.pa-sec--alt { background:var(--paper-dk); }
+.pa-sec--dark { background:radial-gradient(ellipse at top, #2e110d, #120806 70%); color:var(--on-dark); }
+.pa-kicker { display:flex; align-items:center; gap:12px; font-size:14px; letter-spacing:.3em; color:var(--red); font-weight:600; margin-bottom:12px; }
+.pa-kicker::before { content:""; width:36px; height:2px; background:var(--gold); }
+.pa-sec--dark .pa-kicker { color:var(--gold-hi); }
+.pa-lead { font-size:clamp(16px, 1.6vw, 19px); color:var(--muted); max-width:46em; }
+.pa-sec--dark .pa-lead { color:var(--on-dark-2); }
+
+/* 照片待補的佔位框 */
+.pa-ph { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:16px; text-align:center; color:var(--red-dk); line-height:1.6;
+  background:repeating-linear-gradient(135deg, rgba(201,162,74,.10) 0 10px, transparent 10px 20px), #f3e9d6; box-shadow:inset 0 0 0 2px rgba(201,162,74,.75); }
+.pa-ph b { font-size:13px; font-weight:600; letter-spacing:.2em; padding:2px 12px; border:1px solid var(--gold); background:#fffaf0; }
+.pa-ph span { font-size:18px; font-weight:900; letter-spacing:.12em; }
+.pa-ph small { font-size:13px; color:var(--muted); letter-spacing:.08em; }
+
+/* 橫幅：左文字、右三到四條直式照片 */
+.pa-hero { position:relative; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.05fr); min-height:clamp(460px, 66vh, 700px); background:linear-gradient(115deg, #24100c 0%, #4a1812 58%, #6e1d17 100%); color:#fff; overflow:hidden; }
+.pa-hero__text { display:flex; flex-direction:column; justify-content:center; padding:clamp(48px, 6vw, 96px) clamp(24px, 4vw, 72px) clamp(48px, 6vw, 96px) max(clamp(20px, 5vw, 96px), calc((100vw - 1680px) / 2 + 96px)); }
+.pa-crumb { font-size:14px; letter-spacing:.2em; color:var(--on-dark-2); display:flex; flex-wrap:wrap; gap:10px; margin-bottom:26px; }
+.pa-crumb a { color:var(--gold-hi); border-bottom:1px solid rgba(244,215,127,.5); }
+.pa-hero__title { font-size:clamp(44px, 6.4vw, 104px); font-weight:900; line-height:1.15; letter-spacing:.12em; white-space:nowrap; text-shadow:0 6px 30px rgba(0,0,0,.4); }
+.pa-hero__sub { margin-top:18px !important; font-size:clamp(17px, 1.7vw, 23px); color:var(--gold-hi); letter-spacing:.16em; font-weight:600; }
+.pa-hero__lead { margin-top:18px !important; font-size:clamp(16px, 1.3vw, 18px); color:var(--on-dark); max-width:32em; }
+.pa-strips { display:flex; gap:10px; padding-right:10px; }
+.pa-strip { position:relative; flex:1 1 0; overflow:hidden; margin:-20px 0; }
+.pa-strip:nth-child(even) { transform:translateY(26px); }
+.pa-strip img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; animation:paDrift 22s ease-in-out infinite alternate; }
+.pa-strip:nth-child(even) img { animation-direction:alternate-reverse; }
+@keyframes paDrift { from { transform:scale(1.04); } to { transform:scale(1.14); } }
+
+/* 頁內跳轉與篩選按鈕 */
+.pa-chips { display:flex; flex-wrap:wrap; gap:10px; }
+.pa-chip { font:inherit; font-size:16px; letter-spacing:.12em; line-height:1.5; padding:9px 22px; border:1.5px solid var(--red); border-radius:999px; background:transparent; color:var(--red) !important; cursor:pointer; transition:background .25s ease, color .25s ease; }
+.pa-chip:hover, .pa-chip.is-on { background:var(--red); color:#fff !important; }
+.pa-chip:focus-visible, .pa a:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+
+/* 其他主題 */
+.pa-next { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:18px; margin-top:36px; }
+.pa-next__card { position:relative; display:block; overflow:hidden; aspect-ratio:4/3; background:#3a1510; }
+.pa-next__card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.2,.8,.2,1); }
+.pa-next__card:hover img { transform:scale(1.06); }
+.pa-next__card::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(18,8,6,.12) 20%, rgba(18,8,6,.88)); }
+.pa-next__label { position:absolute; z-index:1; left:20px; right:20px; bottom:16px; color:#fff; font-size:clamp(18px, 1.6vw, 24px); font-weight:900; letter-spacing:.12em; line-height:1.5; }
+.pa-next__label small { display:block; font-size:14px; font-weight:600; color:var(--gold-hi); letter-spacing:.2em; }
+.pa-next__card.is-here { box-shadow:0 0 0 3px var(--gold); }
+.pa-back { display:inline-block; margin-top:36px; padding:13px 34px; border-radius:999px; background:var(--gold); color:var(--ink) !important; font-weight:900; letter-spacing:.18em; transition:background .25s ease; }
+.pa-back:hover { background:var(--gold-hi); }
+
+/* 燈箱 */
+.pa-lb { position:fixed; inset:0; z-index:99999; background:rgba(15,8,6,.94); display:none; align-items:center; justify-content:center; flex-direction:column; padding:24px; cursor:zoom-out; }
+.pa-lb.is-open { display:flex; }
+.pa-lb img { max-width:min(1200px, 92vw); max-height:78vh; }
+.pa-lb p { color:#f7efe1; margin:16px 0 0; letter-spacing:.08em; font-family:"Noto Serif TC",serif; text-align:center; font-size:16px; max-width:40em; line-height:1.8; }
+.pa-lb button { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.4); width:48px; height:48px; border-radius:50%; font-size:22px; cursor:pointer; }
+.pa-lb .pa-lb__prev { left:16px; } .pa-lb .pa-lb__next { right:16px; }
+.pa img[data-cap] { cursor:zoom-in; }
+
+@media (max-width: 1100px) {
+  .pa-next { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .pa-hero { grid-template-columns:minmax(0, 1fr); min-height:0; }
+  .pa-hero__text { order:2; padding:36px clamp(20px, 5vw, 96px) 48px; }
+  .pa-strips { order:1; height:clamp(240px, 56vw, 420px); padding:0; gap:6px; }
+  .pa-strip { margin:0; }
+  .pa-strip:nth-child(even) { transform:none; }
+}
+@media (max-width: 560px) {
+  .pa-next { gap:10px; }
+  .pa-next__label { left:12px; right:12px; bottom:10px; font-size:17px; letter-spacing:.06em; }
+  .pa-next__label small { font-size:12px; }
+  .pa-chip { font-size:15px; padding:8px 16px; }
+  .pa-lb button { top:auto; bottom:20px; transform:none; }
+}
+@media (prefers-reduced-motion: reduce) { .pa-strip img { animation:none; } }
+
+/* 防止 DUDA 全站標題樣式覆蓋 */
+.pa h1, .pa h2, .pa h3, .pa p, .pa li, .pa dt, .pa dd, .pa a, .pa button { font-family:"Noto Serif TC","Songti TC","PMingLiU",serif !important; }
+.pa .pa-hero__title h1 { color:#fff !important; font-weight:900 !important; letter-spacing:.12em !important; line-height:1.15 !important; margin:0 !important; }
+.pa .pa-h2 { color:var(--ink) !important; font-size:clamp(28px, 3.4vw, 46px) !important; font-weight:900 !important; letter-spacing:.1em !important; line-height:1.4 !important; margin:0 0 18px !important; text-align:left !important; }
+.pa .pa-sec--dark .pa-h2 { color:#fff !important; }
+.pa .pa-h3 { color:var(--ink) !important; font-size:clamp(20px, 1.7vw, 25px) !important; font-weight:900 !important; letter-spacing:.1em !important; line-height:1.5 !important; margin:0 0 8px !important; text-align:left !important; }
+.pa .pa-sec--dark .pa-h3 { color:#fff !important; }
+
+.pa-intro { display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr); gap:clamp(32px, 5vw, 88px); align-items:center; }
+.pa-intro__art { position:relative; aspect-ratio:5/4; }
+.pa-intro__art div { position:absolute; overflow:hidden; }
+.pa-intro__art img { width:100%; height:100%; object-fit:cover; }
+.pa-intro__a { left:0; top:0; width:80%; height:76%; }
+.pa-intro__b { right:0; bottom:0; width:38%; height:62%; border:8px solid var(--paper); }
+.pa-intro__c { left:14%; bottom:0; width:40%; height:34%; border:8px solid var(--paper); }
+.pa-intro__text p + p { margin-top:1em; }
+.pa-intro__text p { font-size:clamp(16px, 1.25vw, 18.5px); }
+.pa-traits { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:clamp(20px, 2.4vw, 40px); margin-top:32px; padding-top:28px; border-top:2px solid var(--gold); }
+.pa-traits p { font-size:16px !important; color:#4a3b2e; }
+@media (max-width: 900px) { .pa-intro { grid-template-columns:minmax(0, 1fr); } }
+@media (max-width: 560px) { .pa-traits { grid-template-columns:minmax(0, 1fr); } }
+
+/* 主頁共用 */
+[id="2a8eb89e"]:not(:has(.pa)), [id="cbb3c8be"]:not(:has(.pa)), [id="807cd0e8"]:not(:has(.pa)), [id="e47b3f30"]:not(:has(.pa)), [id="0d793813"]:not(:has(.pa)), [id="db7c90f6"]:not(:has(.pa)) { display:none !important; }
+.pm-head { max-width:52em; }
+.pm-gods { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:clamp(18px, 2.4vw, 40px); margin-top:clamp(28px, 3vw, 48px); }
+.pa .pm-god { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.05fr); background:#fffaf0; overflow:hidden; box-shadow:0 14px 40px rgba(60,25,12,.12); }
+.pm-god__pic, .pm-card__pic { overflow:hidden; background:#3a1510; }
+.pm-god__pic { aspect-ratio:3/4; }
+.pm-card__pic { aspect-ratio:16/9; }
+.pm-god__pic img, .pm-card__pic img { width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.2,.8,.2,1); }
+.pm-god:hover img, .pm-card:hover img { transform:scale(1.05); }
+.pm-god__text { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:clamp(22px, 2.6vw, 48px); }
+.pm-tag { font-size:15px; font-weight:600; color:var(--red); letter-spacing:.16em; margin-bottom:6px !important; }
+.pm-god p, .pm-card p { font-size:clamp(16px, 1.15vw, 18px); }
+.pm-more { display:inline-block; margin-top:18px; padding:9px 26px; border-radius:999px; background:var(--red); color:#fff !important; font-size:16px; font-weight:600; letter-spacing:.14em; transition:background .25s ease; }
+.pm-god:hover .pm-more, .pm-card:hover .pm-more { background:var(--red-dk); }
+.pm-cards { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:clamp(18px, 1.8vw, 30px); margin-top:clamp(18px, 2.4vw, 40px); }
+.pa .pm-card { display:flex; flex-direction:column; background:#fffaf0; overflow:hidden; box-shadow:0 14px 40px rgba(60,25,12,.12); }
+.pm-card__text { flex:1; display:flex; flex-direction:column; align-items:flex-start; padding:clamp(18px, 1.6vw, 28px); }
+.pm-card .pm-more { margin-top:auto; }
+.pm-card p { margin-bottom:18px; }
+.pa .pm-card .pa-h3 { font-size:clamp(20px, 1.5vw, 24px) !important; letter-spacing:.06em !important; }
+
+.pm-sys { list-style:none; margin:clamp(28px, 3vw, 48px) 0 0; padding:0; display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:clamp(12px, 1.6vw, 28px); }
+.pm-sys li { position:relative; text-align:center; }
+.pm-sys li::before { content:""; position:absolute; top:clamp(52px, 5.4vw, 84px); left:-50%; width:100%; height:2px; background:var(--gold); }
+.pm-sys li:first-child::before { display:none; }
+.pm-sys span { position:relative; z-index:1; display:block; width:clamp(104px, 10.8vw, 168px); aspect-ratio:1/1; margin:0 auto 16px; border-radius:50%; overflow:hidden; border:4px solid var(--gold); background:#3a1510; }
+.pm-sys img { width:100%; height:100%; object-fit:cover; }
+.pm-sys b { display:block; color:var(--gold-hi); font-size:clamp(18px, 1.45vw, 23px); font-weight:900; letter-spacing:.08em; line-height:1.5; }
+.pm-sys small { display:block; color:var(--on-dark); font-size:15px; line-height:1.7; letter-spacing:.04em; }
+
+.pm-row { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 2fr); gap:clamp(28px, 4vw, 72px); align-items:center; }
+.pm-row--flip .pm-row__text { order:2; }
+.pm-row--flip { grid-template-columns:minmax(0, 2fr) minmax(0, 1fr); }
+.pm-row__text p { font-size:clamp(16px, 1.2vw, 18px); }
+.pm-row__sub { color:var(--red); font-weight:600; letter-spacing:.08em; margin-bottom:12px !important; }
+.pa-sec--dark .pm-row__sub { color:var(--gold-hi); }
+.pa-sec--dark .pm-more { background:var(--gold); color:var(--ink) !important; }
+.pm-more:hover { background:var(--red-dk); }
+.pa-sec--dark .pm-more:hover { background:var(--gold-hi); }
+.pm-pics { display:grid; gap:clamp(8px, 1vw, 16px); }
+.pm-pics--4 { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+.pm-pics--4t { grid-template-columns:repeat(4, minmax(0, 1fr)); }
+.pm-pics--3 { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+.pm-pics figure { position:relative; overflow:hidden; aspect-ratio:3/2; background:#3a1510; }
+.pm-pics--4t figure { aspect-ratio:9/16; }
+.pm-pics--3 figure { aspect-ratio:3/4.6; }
+.pm-pics img { width:100%; height:100%; object-fit:cover; }
+.pm-pics figcaption { position:absolute; left:0; right:0; bottom:0; padding:30px 14px 10px; color:#fff; font-size:16px; font-weight:600; letter-spacing:.1em; line-height:1.5; pointer-events:none; background:linear-gradient(transparent, rgba(18,8,6,.85)); }
+
+@media (max-width: 1200px) { .pm-cards { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1000px) {
+  .pm-row, .pm-row--flip { grid-template-columns:minmax(0, 1fr); }
+  .pm-row--flip .pm-row__text { order:0; }
+  .pm-sys { grid-template-columns:repeat(3, minmax(0, 1fr)); row-gap:30px; }
+  .pm-sys li:nth-child(4)::before { display:none; }
+}
+@media (max-width: 820px) { .pa .pm-god { grid-template-columns:minmax(0, 1fr); } .pm-god__pic { aspect-ratio:4/5; } }
+@media (max-width: 560px) {
+  .pa-hero__sub { letter-spacing:.05em; }
+  .pm-gods, .pm-cards { grid-template-columns:minmax(0, 1fr); }
+  .pm-pics--4t { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .pm-pics--4t figure { aspect-ratio:3/4; }
+  .pm-pics--3 { gap:6px; }
+  .pm-pics figcaption { font-size:14px; padding:24px 8px 8px; letter-spacing:.04em; }
+  .pm-sys { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .pm-sys li::before { display:none; }
+  .pm-sys li:nth-child(even)::before { display:block; }
+}
+</style>
+
+<div class="pa">
+<header class="pa-hero">
+  <div class="pa-hero__text">
+    <div class="pa-hero__title" data-rb="SplitText" data-tag="h1" data-delay="120" data-duration="900" data-distance="50" data-font-size="clamp(44px, 6.4vw, 104px)" data-color="#fff" data-font-weight="900">平安宮文化</div>
+    <p class="pa-hero__sub">一座宮廟如何承載藝術、建築與信仰</p>
+    <p class="pa-hero__lead">平安宮融合傳統建築工藝、彩繪雕刻與佛道信仰，展現宮廟藝術之美與地方文化底蘊。</p>
+  </div>
+  <div class="pa-strips"><div class="pa-strip"><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art05-1920w.jpg" alt="平安宮石獅" style="object-position:center"></div><div class="pa-strip"><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art09-1920w.jpg" alt="平安宮藻井" style="object-position:center"></div><div class="pa-strip"><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art10-1920w.jpg" alt="平安宮門神彩繪" style="object-position:center"></div></div>
+</header>
+
+<section class="pa-sec">
+  <div class="pa-wrap pa-intro">
+    <div class="pa-intro__art">
+      <div class="pa-intro__a"><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art04-1920w.jpg" alt="平安宮三川殿" data-cap="三川殿"></div>
+      <div class="pa-intro__b"><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art09-1920w.jpg" alt="平安宮藻井" data-cap="藻井藝術"></div>
+      <div class="pa-intro__c"><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art06-1920w.jpg" alt="平安宮屋頂琉璃瓦" data-cap="琉璃瓦" style="object-position:center 62%"></div>
+    </div>
+    <div class="pa-intro__text">
+      <div class="pa-kicker">文化導言</div>
+      <h2 class="pa-h2">走進平安宮<br>看見信仰的樣子</h2>
+      <p>民國三十五年（1946 年），平安堂正式升格為平安宮，主祀溫府千歲。現今正殿於 1998 年動土、2003 年入火安座，延續地方信仰，也匯集了建築、雕刻與彩繪的手藝。</p>
+      <p>從三川殿的石柱、屋脊上的琉璃瓦，到門神、壁畫與藻井，宮廟裡的每一處細節，都是匠師的功夫，也是信眾的心意。</p>
+      <div class="pa-traits">
+        <div><h3 class="pa-h3">建築特色</h3><p>正殿以黃色系為主，帶有「亭臺樓閣」的層次；金黃屋瓦、起翹屋脊與石雕立柱，構成莊嚴的殿宇輪廓。</p></div>
+        <div><h3 class="pa-h3">藝術特色</h3><p>石雕、木雕、剪黏與彩繪分布在門面、樑架、牆面與殿頂，把神佛故事與吉祥寓意化為可以親眼細看的作品。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pa-sec pa-sec--alt">
+  <div class="pa-wrap pm-row">
+    <div class="pm-row__text pa-reveal"><h2 class="pa-h2">殿宇建築</h2><p class="pm-row__sub">正殿・三川殿・觀音殿・佛祖殿</p><p>融合傳統建築工藝與現代設計，展現平安宮莊嚴宏偉的建築風格與信仰空間。</p><a class="pm-more" href="/art/halls">了解更多</a></div>
+    <div class="pm-pics pm-pics--4"><figure><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art01-1920w.jpg" alt="平安宮正殿" data-cap="正殿" loading="lazy"><figcaption>正殿</figcaption></figure><figure><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art04-1920w.jpg" alt="平安宮三川殿" data-cap="三川殿" loading="lazy"><figcaption>三川殿</figcaption></figure><figure><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art02-1920w.jpg" alt="平安宮觀音殿" data-cap="觀音殿" loading="lazy"><figcaption>觀音殿</figcaption></figure><figure><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art03-1920w.jpg" alt="平安宮佛祖殿" data-cap="佛祖殿" loading="lazy"><figcaption>佛祖殿</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="pa-sec pa-sec--dark">
+  <div class="pa-wrap pm-row pm-row--flip">
+    <div class="pm-row__text pa-reveal"><h2 class="pa-h2">傳統工藝</h2><p class="pm-row__sub">石雕・木雕・剪黏・屋頂工藝</p><p>匠心傳承的宮廟工藝，從石雕龍柱、木雕裝飾到剪黏與燕尾脊，展現精湛的傳統技藝與藝術價值。</p><a class="pm-more" href="/art/crafts">了解更多</a></div>
+    <div class="pm-pics pm-pics--4t"><figure><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art05-1920w.jpg" alt="平安宮石雕工藝" data-cap="石雕工藝" loading="lazy"><figcaption>石雕工藝</figcaption></figure><figure><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art07-1920w.jpg" alt="平安宮木雕工藝" data-cap="木雕工藝" loading="lazy"><figcaption>木雕工藝</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-culture-2/assets/pinan/culture/mosaic-dragon.jpg" alt="平安宮剪黏藝術" data-cap="剪黏藝術" loading="lazy"><figcaption>剪黏藝術</figcaption></figure><figure><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art06-1920w.jpg" alt="平安宮屋頂工藝" data-cap="屋頂工藝" loading="lazy"><figcaption>屋頂工藝</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="pa-sec">
+  <div class="pa-wrap pm-row">
+    <div class="pm-row__text pa-reveal"><h2 class="pa-h2">宗教藝術</h2><p class="pm-row__sub">門神彩繪・殿宇彩繪・藻井藝術</p><p>以彩繪、壁畫與藻井等藝術，呈現佛道文化與神聖意涵，是平安宮重要的宗教藝術資產。</p><a class="pm-more" href="/art/paintings">了解更多</a></div>
+    <div class="pm-pics pm-pics--3"><figure><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art10-1920w.jpg" alt="平安宮門神彩繪" data-cap="門神彩繪" loading="lazy"><figcaption>門神彩繪</figcaption></figure><figure><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art09-1920w.jpg" alt="平安宮藻井藝術" data-cap="藻井藝術" loading="lazy"><figcaption>藻井藝術</figcaption></figure><figure><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art08-1920w.jpg" alt="平安宮殿宇彩繪" data-cap="殿宇彩繪" loading="lazy"><figcaption>殿宇彩繪</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="pa-sec pa-sec--alt">
+  <div class="pa-wrap pm-row pm-row--flip">
+    <div class="pm-row__text pa-reveal"><h2 class="pa-h2">特色文化</h2><p class="pm-row__sub">祈願亭・歷史迴廊・祈願燈座</p><p>平安宮獨具的文化特色，包含祈願亭、歷史迴廊與祈願燈座，展現信仰中的護佑與祈福文化。</p><a class="pm-more" href="/art/features">了解更多</a></div>
+    <div class="pm-pics pm-pics--3"><figure><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art11-1920w.jpg" alt="平安宮祈願亭" data-cap="祈願亭" loading="lazy"><figcaption>祈願亭</figcaption></figure><figure><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art14-1920w.jpg" alt="平安宮歷史迴廊" data-cap="歷史迴廊" loading="lazy"><figcaption>歷史迴廊</figcaption></figure><figure><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art12-1920w.jpg" alt="平安宮祈願燈座" data-cap="祈願燈座" loading="lazy"><figcaption>祈願燈座</figcaption></figure></div>
+  </div>
+</section>
+
+<div data-rb="FadeIn" data-target=".pa-reveal" data-distance="30" data-threshold="0.08"></div>
+<div class="pa-lb" id="pa-lb"><button type="button" class="pa-lb__prev" aria-label="上一張">‹</button><img alt=""><p></p><button type="button" class="pa-lb__next" aria-label="下一張">›</button></div>
+</div>
+
+<script>
+(function () {
+  /* 燈箱：點選帶 data-cap 的照片放大 */
+  function initLightbox() {
+    var lb = document.getElementById('pa-lb'); if (!lb || lb.dataset.ready) return; lb.dataset.ready = '1';
+    document.body.appendChild(lb);
+    var imgs = [], idx = 0, big = lb.querySelector('img'), cap = lb.querySelector('p');
+    function collect() {
+      imgs = [];
+      document.querySelectorAll('.pa img[data-cap]').forEach(function (im) { if (im.offsetParent) imgs.push({ src: im.src, cap: im.getAttribute('data-cap'), el: im }); });
+    }
+    function show(i) { idx = (i + imgs.length) % imgs.length; big.src = imgs[idx].src; cap.textContent = imgs[idx].cap; }
+    function close() { lb.classList.remove('is-open'); }
+    document.addEventListener('click', function (e) {
+      var im = e.target.closest && e.target.closest('.pa img[data-cap]');
+      if (!im) return;
+      collect();
+      show(Math.max(0, imgs.findIndex(function (x) { return x.el === im; })));
+      lb.classList.add('is-open');
+    });
+    lb.addEventListener('click', function (e) { if (e.target.tagName !== 'BUTTON') close(); });
+    lb.querySelector('.pa-lb__prev').addEventListener('click', function () { show(idx - 1); });
+    lb.querySelector('.pa-lb__next').addEventListener('click', function () { show(idx + 1); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key === 'ArrowRight') show(idx + 1);
+    });
+  }
+
+  /* 作品集分類篩選 */
+  function initFilter() {
+    var bar = document.getElementById('pa-filter'); if (!bar || bar.dataset.ready) return; bar.dataset.ready = '1';
+    bar.addEventListener('click', function (e) {
+      var btn = e.target.closest('button'); if (!btn) return;
+      var kind = btn.getAttribute('data-kind');
+      bar.querySelectorAll('button').forEach(function (b) { b.classList.toggle('is-on', b === btn); b.setAttribute('aria-pressed', b === btn); });
+      document.querySelectorAll('.pa-tile').forEach(function (t) { t.hidden = kind !== 'all' && t.getAttribute('data-kind') !== kind; });
+    });
+  }
+
+  /* 頁內跳轉：DUDA 會攔截 # 連結，改由這裡捲動 */
+  function initJump() {
+    if (window.paJump) return; window.paJump = true;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('.pa a[href^="#"]'); if (!a) return;
+      var to = document.getElementById(a.getAttribute('href').slice(1)); if (!to) return;
+      e.preventDefault(); e.stopPropagation();
+      to.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }, true);
+  }
+
+  function boot() { initLightbox(); initFilter(); initJump(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  window.addEventListener('load', boot);
+})();
+</script>
