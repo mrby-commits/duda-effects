@@ -169,6 +169,10 @@ section.flex-element:has(.pa) .flex-element.widget-wrapper, section.flex-element
   .pw-look article:nth-child(2) .pw-pic { aspect-ratio:3/2; }
 }
 @media (max-width: 480px) { .pw-go { grid-template-columns:minmax(0, 1fr); } .pw-wish li { padding:18px 8px; } }
+/* 信仰文化六頁共用的底部導覽 */
+.pb-nav__grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px; margin-top:36px; }
+.pb-nav__grid .pa-next__card { aspect-ratio:16/9; }
+@media (max-width:767px) { .pb-nav__grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; } .pb-nav__grid .pa-next__card { aspect-ratio:1/1; } .pb-nav__grid .pa-next__label { font-size:16px; letter-spacing:.04em; } .pb-nav__grid .pa-next__label small { letter-spacing:.06em; } }
 </style>
 
 <div class="pa">
@@ -235,12 +239,16 @@ section.flex-element:has(.pa) .flex-element.widget-wrapper, section.flex-element
   </div>
 </section>
 
-<section class="pa-sec">
+<section class="pa-sec pb-nav">
   <div class="pa-wrap">
-    <h2 class="pa-h2">繼續認識平安宮神尊</h2>
-    <div class="pw-go">
+    <h2 class="pa-h2">信仰文化導覽</h2>
+    <div class="pb-nav__grid">
+      <a class="pa-next__card is-here" href="/wenfu-qiansui" aria-current="page"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-wen-1/assets/pinan/wen/qs-portrait.jpg" alt="開基溫府千歲" loading="lazy" style="object-position:center 58%"><span class="pa-next__label"><small>平安宮開基主神</small>開基溫府千歲</span></a>
       <a class="pa-next__card" href="/wenfu-furen"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-wen-1/assets/pinan/wen/fr-portrait.jpg" alt="開基溫府夫人" loading="lazy" style="object-position:center 58%"><span class="pa-next__label"><small>與千歲同尊</small>開基溫府夫人</span></a>
       <a class="pa-next__card" href="/deities"><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art01-1920w.jpg" alt="平安宮正殿" loading="lazy"><span class="pa-next__label"><small>天公壇與正殿</small>平安宮眾神信仰</span></a>
+      <a class="pa-next__card" href="/wufu-qiansui"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-wufu-1/assets/pinan/wufu/five.jpg" alt="平安宮五府千歲" loading="lazy"><span class="pa-next__label"><small>王爺信仰</small>五府千歲信仰</span></a>
+      <a class="pa-next__card" href="/faith"><img src="https://irp.cdn-website.com/c18db201/dms3rep/multi/opt/art03-1920w.jpg" alt="平安宮佛祖殿" loading="lazy"><span class="pa-next__label"><small>佛祖殿與道教信仰</small>佛道信仰文化</span></a>
+      <a class="pa-next__card" href="/guanyin"><img src="https://cdn.jsdelivr.net/gh/mrby-commits/duda-effects@pinan-guanyin-1/assets/pinan/guanyin/main.jpg" alt="平安宮觀音殿觀音佛祖" loading="lazy"><span class="pa-next__label"><small>觀音佛祖與地藏王菩薩</small>觀音殿信仰</span></a>
     </div>
     <a class="pa-back" href="/belief">回到信仰文化</a>
   </div>
