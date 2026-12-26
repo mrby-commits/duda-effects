@@ -16,6 +16,7 @@ TAIL = '\n<div data-rb="FadeIn" data-target=".pa-reveal" data-distance="30" data
 CSS = '''
 /* 主頁共用 */
 %s { display:none !important; }
+section.flex-element:has(.pa) .flex-element.widget-wrapper:not(:has(.pa)) { display:none !important; }
 .pm-head { max-width:52em; }
 .pm-gods { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:clamp(18px, 2.4vw, 40px); margin-top:clamp(28px, 3vw, 48px); }
 .pa .pm-god { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.05fr); background:#fffaf0; overflow:hidden; box-shadow:0 14px 40px rgba(60,25,12,.12); }
